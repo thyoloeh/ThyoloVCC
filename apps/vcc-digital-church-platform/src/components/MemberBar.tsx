@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { LogIn, LogOut, UserPlus } from 'lucide-react';
 import { MemberAuthDialog } from './MemberAuthDialog';
 import { memberLogout, memberMe } from '../lib/member.functions';
 import { clearMemberToken, getMemberToken } from '../lib/session';
 
-export function MemberBar() {
+/** Compact Register / Sign in links (or the member's name and Sign out) for the site header. */
+export function MemberBar({ dark }: { dark?: boolean }) {
   const qc = useQueryClient();
   const [token, setTok] = useState(getMemberToken);
   const [mode, setMode] = useState<'signup' | 'signin' | null>(null);
@@ -14,28 +14,21 @@ export function MemberBar() {
     await memberLogout({ data: { token } }).catch(() => {});
     clearMemberToken(); setTok(''); qc.removeQueries({ queryKey: ['comments'] });
   };
-  const btn = 'flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold';
+  const link = `text-sm font-medium transition ${dark ? 'text-white/80 hover:text-white' : 'text-foreground/70 hover:text-primary'}`;
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 pt-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3 shadow-sm">
-        {me.data ? (
-          <>
-            <p className="text-sm">Welcome, <span className="font-bold text-primary">{me.data.name}</span> 👋</p>
-            <div className="flex flex-wrap gap-2">
-              <button onClick={signOut} className={`${btn} bg-muted`}><LogOut className="h-4 w-4" /> Sign out</button>
-            </div>
-          </>
-        ) : (
-          <>
-            <p className="text-sm text-muted-foreground">Join our church family to comment, react and register as a member.</p>
-            <div className="flex gap-2">
-              <button onClick={() => setMode('signup')} className={`${btn} bg-primary text-primary-foreground`}><UserPlus className="h-4 w-4" /> Register</button>
-              <button onClick={() => setMode('signin')} className={`${btn} bg-muted text-primary`}><LogIn className="h-4 w-4" /> Sign in</button>
-            </div>
-          </>
-        )}
-      </div>
+    <div className="flex items-center gap-3">
+      {me.data ? (
+        <>
+          <span className={`max-w-[10rem] truncate text-sm font-semibold ${dark ? 'text-white' : 'text-primary'}`}>Hi, {me.data.name.split(' ')[0]} 👋</span>
+          <button onClick={signOut} className={link}>Sign out</button>
+        </>
+      ) : (
+        <>
+          <button onClick={() => setMode('signin')} className={link}>Sign in</button>
+          <button onClick={() => setMode('signup')} className="rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-accent-foreground transition hover:brightness-105">Register</button>
+        </>
+      )}
       {mode && <MemberAuthDialog key={mode} initialMode={mode} open onOpenChange={o => !o && setMode(null)} onDone={() => setTok(getMemberToken())} />}
     </div>
   );

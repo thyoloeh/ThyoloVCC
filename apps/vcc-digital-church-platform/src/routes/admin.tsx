@@ -56,7 +56,7 @@ function AdminPage() {
 
   return (
     <PageShell>
-      <Link to="/" className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-primary"><ArrowLeft className="h-4 w-4" /> Back to dashboard</Link>
+      <Link to="/" className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-primary"><ArrowLeft className="h-4 w-4" /> Back to home</Link>
       {body}
     </PageShell>
   );

@@ -1,8 +1,8 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { ArrowLeft, CalendarDays } from 'lucide-react';
 import { PageShell } from '../components/ChurchHeader';
+import { PostCard } from '../components/PostCard';
 import { Skeleton } from '@project/components/ui/skeleton';
 import { listSectionContent } from '../lib/content.functions';
 import { ABOUT_TEXT, MINISTRIES, sectionBySlug } from '../lib/sections';
@@ -32,13 +32,12 @@ function SectionPage() {
 
   return (
     <PageShell>
-      <Link to="/" className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-primary"><ArrowLeft className="h-4 w-4" /> Back to dashboard</Link>
-      <div className="mb-5 flex items-center gap-3">
-        <div className="grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground"><Icon className="h-6 w-6" /></div>
-        <div><h2 className="text-2xl font-bold text-primary">{s.title}</h2><p className="text-sm text-muted-foreground">{s.blurb}</p></div>
+      <div className="mb-8 flex items-center gap-4 border-b border-border pb-6">
+        <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary"><Icon className="h-7 w-7" /></div>
+        <div><h1 className="text-3xl font-bold text-primary sm:text-4xl">{s.title}</h1><p className="text-muted-foreground">{s.blurb}</p></div>
       </div>
       {s.slug === 'about' && (
-        <div className="mb-5 rounded-2xl border-l-4 border-accent bg-card p-5 text-base leading-relaxed shadow-md">{ABOUT_TEXT}</div>
+        <div className="mb-8 max-w-3xl rounded-2xl border-l-4 border-accent bg-card p-6 font-serif text-lg leading-relaxed shadow-sm">{ABOUT_TEXT}</div>
       )}
       {s.slug === 'ministries' && (
         <div className="mb-4 flex flex-wrap gap-2">
@@ -53,19 +52,8 @@ function SectionPage() {
       {items.length === 0 ? (s.slug === "about" ? null :
         <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center text-muted-foreground">Nothing posted here yet. Check back soon.</div>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {items.map(i => (
-            <Link key={i.id} to="/content/$id" params={{ id: i.id }} className="overflow-hidden rounded-2xl border border-border bg-card shadow-md transition hover:shadow-lg"
-              style={i.colour ? { borderTop: `6px solid ${i.colour}`, backgroundColor: `${i.colour}14` } : undefined}>
-              {i.imageUrl && <img src={i.imageUrl} alt="" className="h-40 w-full object-cover" />}
-              <div className="p-4">
-                {i.ministry && <span className="text-xs font-semibold uppercase text-accent-foreground/70">{i.ministry}</span>}
-                <h3 className="text-lg font-bold text-primary" style={i.colour ? { color: i.colour } : undefined}>{i.title}</h3>
-                {i.eventDate && <p className="flex items-center gap-1 text-xs text-muted-foreground"><CalendarDays className="h-3.5 w-3.5" />{i.eventDate}</p>}
-                <p className="mt-1 line-clamp-3 text-sm text-foreground/80">{i.summary}</p>
-              </div>
-            </Link>
-          ))}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map(i => <PostCard key={i.id} item={i} />)}
         </div>
       )}
     </PageShell>

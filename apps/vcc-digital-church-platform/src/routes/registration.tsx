@@ -31,7 +31,7 @@ function RegistrationPage() {
   const q = useQuery({ queryKey: ['memberRegistrations', 'mine', token], queryFn: () => getMyRegistration({ data: { token } }), enabled: !!token, retry: false });
   return (
     <PageShell>
-      <Link to="/" className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-primary"><ArrowLeft className="h-4 w-4" /> Back to dashboard</Link>
+      <Link to="/" className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-primary"><ArrowLeft className="h-4 w-4" /> Back to home</Link>
       <h2 className="text-2xl font-bold text-primary">Member Registration</h2>
       <p className="mb-4 text-sm text-muted-foreground">Fill in your details. You can come back any time to edit and resubmit.</p>
       {!token || q.isError ? (
