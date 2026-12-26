@@ -5,7 +5,7 @@ import { ArrowLeft, CalendarDays } from 'lucide-react';
 import { PageShell } from '../components/ChurchHeader';
 import { Skeleton } from '@project/components/ui/skeleton';
 import { listSectionContent } from '../lib/content.functions';
-import { MINISTRIES, sectionBySlug } from '../lib/sections';
+import { ABOUT_TEXT, MINISTRIES, sectionBySlug } from '../lib/sections';
 
 const sectionQuery = (section: string) =>
   queryOptions({ queryKey: ['churchContent', 'section', section], queryFn: () => listSectionContent({ data: { section } }) });
@@ -37,6 +37,9 @@ function SectionPage() {
         <div className="grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground"><Icon className="h-6 w-6" /></div>
         <div><h2 className="text-2xl font-bold text-primary">{s.title}</h2><p className="text-sm text-muted-foreground">{s.blurb}</p></div>
       </div>
+      {s.slug === 'about' && (
+        <div className="mb-5 rounded-2xl border-l-4 border-accent bg-card p-5 text-base leading-relaxed shadow-md">{ABOUT_TEXT}</div>
+      )}
       {s.slug === 'ministries' && (
         <div className="mb-4 flex flex-wrap gap-2">
           {['', ...MINISTRIES].map(m => (
@@ -47,7 +50,7 @@ function SectionPage() {
           ))}
         </div>
       )}
-      {items.length === 0 ? (
+      {items.length === 0 ? (s.slug === "about" ? null :
         <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center text-muted-foreground">Nothing posted here yet. Check back soon.</div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">
