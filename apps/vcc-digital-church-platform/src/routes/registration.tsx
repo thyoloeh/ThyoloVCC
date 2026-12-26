@@ -1,17 +1,17 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { format, parse } from 'date-fns';
+import { format } from 'date-fns';
 import { ArrowLeft, CheckCircle2, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@project/components/ui/button';
-import { DatePicker } from '@project/components/ui/date-picker';
 import { Input } from '@project/components/ui/input';
 import { Label } from '@project/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import { Skeleton } from '@project/components/ui/skeleton';
 import { PageShell } from '../components/ChurchHeader';
 import { PhoneInput } from '../components/AuthInputs';
+import { DobSelect, isFullDate } from '../components/DobSelect';
 import { DISTRICTS, type Registration } from '../lib/districts';
 import { getMyRegistration, submitRegistration } from '../lib/registration.functions';
 import { getMemberToken } from '../lib/session';
@@ -59,7 +59,8 @@ function RegForm({ initial, defaultName }: { initial: Registration | null; defau
     onError: e => toast.error(e.message),
   });
   const submit = () => {
-    const missing = (['fullName', 'sex', 'currentDistrict', 'dateOfBirth', 'currentVillage', 'homeDistrict', 'homeVillage', 'nextOfKinName'] as const).filter(k => !f[k].trim());
+    const missing: string[] = (['fullName', 'sex', 'currentDistrict', 'dateOfBirth', 'currentVillage', 'homeDistrict', 'homeVillage', 'nextOfKinName'] as const).filter(k => !f[k].trim());
+    if (!isFullDate(f.dateOfBirth) && !missing.includes('dateOfBirth')) missing.push('dateOfBirth');
     const badPhone = [f.contactNumber, f.nextOfKinPhone].some(p => !/^\d{9}$/.test(p.replace(/\s/g, '')));
     if (missing.length || badPhone) { setErrors([...missing, ...(badPhone ? ['phone'] : [])]); return; }
     save.mutate();
@@ -83,7 +84,7 @@ function RegForm({ initial, defaultName }: { initial: Registration | null; defau
           <Select value={f.sex || undefined} onValueChange={set('sex')}><SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
             <SelectContent><SelectItem value="Male">Male</SelectItem><SelectItem value="Female">Female</SelectItem></SelectContent></Select>{req('sex')}</div>
         <div className="space-y-1"><Label>Date of Birth *</Label>
-          <DatePicker value={f.dateOfBirth ? parse(f.dateOfBirth, 'yyyy-MM-dd', new Date()) : undefined} onChange={d => set('dateOfBirth')(d ? format(d, 'yyyy-MM-dd') : '')} />{req('dateOfBirth')}</div>
+          <DobSelect value={f.dateOfBirth} onChange={set('dateOfBirth')} />{req('dateOfBirth')}</div>
         <div className="space-y-1"><Label>Contact Number *</Label><PhoneInput value={f.contactNumber} onChange={set('contactNumber')} /></div>
         {district('currentDistrict', 'Current District')}
         {text('currentVillage', 'Current Village')}

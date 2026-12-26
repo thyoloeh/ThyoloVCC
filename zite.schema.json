@@ -569,6 +569,11 @@
                   "value": "bUb3",
                   "label": "Praise",
                   "color": "gray"
+                },
+                {
+                  "value": "5w2B",
+                  "label": "🙏",
+                  "color": "red"
                 }
               ],
               "disableColors": false

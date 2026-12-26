@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link } from '@tanstack/react-router';
-import { ClipboardList, LogIn, LogOut, UserPlus } from 'lucide-react';
+import { LogIn, LogOut, UserPlus } from 'lucide-react';
 import { MemberAuthDialog } from './MemberAuthDialog';
 import { memberLogout, memberMe } from '../lib/member.functions';
 import { clearMemberToken, getMemberToken } from '../lib/session';
@@ -24,7 +23,6 @@ export function MemberBar() {
           <>
             <p className="text-sm">Welcome, <span className="font-bold text-primary">{me.data.name}</span> 👋</p>
             <div className="flex flex-wrap gap-2">
-              <Link to="/registration" className={`${btn} bg-accent text-accent-foreground`}><ClipboardList className="h-4 w-4" /> My registration</Link>
               <button onClick={signOut} className={`${btn} bg-muted`}><LogOut className="h-4 w-4" /> Sign out</button>
             </div>
           </>
