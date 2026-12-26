@@ -32,18 +32,18 @@ function SectionPage() {
 
   return (
     <PageShell>
-      <div className="mb-8 flex items-center gap-4 border-b border-border pb-6">
-        <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary"><Icon className="h-7 w-7" /></div>
-        <div><h1 className="text-3xl font-bold text-primary sm:text-4xl">{s.title}</h1><p className="text-muted-foreground">{s.blurb}</p></div>
+      <div className="mb-5 flex items-center gap-3 border-b border-border pb-4 sm:mb-8 sm:gap-4 sm:pb-6">
+        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl sm:h-14 sm:w-14 bg-primary/10 text-primary"><Icon className="h-7 w-7" /></div>
+        <div><h1 className="text-2xl font-bold text-primary sm:text-4xl">{s.title}</h1><p className="text-muted-foreground">{s.blurb}</p></div>
       </div>
       {s.slug === 'about' && (
         <div className="mb-8 max-w-3xl rounded-2xl border-l-4 border-accent bg-card p-6 font-serif text-lg leading-relaxed shadow-sm">{ABOUT_TEXT}</div>
       )}
       {s.slug === 'ministries' && (
-        <div className="mb-4 flex flex-wrap gap-2">
+        <div className="-mx-3 mb-4 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
           {['', ...MINISTRIES].map(m => (
             <button key={m || 'all'} onClick={() => setMinistry(m)}
-              className={`rounded-full px-4 py-1.5 text-sm font-semibold ${ministry === m ? 'bg-primary text-primary-foreground' : 'bg-card text-primary ring-1 ring-border'}`}>
+              className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold ${ministry === m ? 'bg-primary text-primary-foreground' : 'bg-card text-primary ring-1 ring-border'}`}>
               {m || 'All'}
             </button>
           ))}
@@ -52,7 +52,7 @@ function SectionPage() {
       {items.length === 0 ? (s.slug === "about" ? null :
         <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center text-muted-foreground">Nothing posted here yet. Check back soon.</div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
           {items.map(i => <PostCard key={i.id} item={i} />)}
         </div>
       )}

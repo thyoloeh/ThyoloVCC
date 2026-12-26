@@ -15,15 +15,15 @@ export function PostCard({ item, large }: { item: ContentItem; large?: boolean }
       <div className={`relative overflow-hidden ${large ? 'aspect-[16/10]' : 'aspect-[4/3]'}`} style={item.imageUrl ? undefined : { background: `linear-gradient(135deg, ${colour}, hsl(var(--primary)))` }}>
         {item.imageUrl && <img src={item.imageUrl} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 p-4">
-          <span className="mb-2 inline-block rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-accent-foreground">{item.ministry || item.section}</span>
-          <h3 className={`font-bold leading-snug text-white drop-shadow ${large ? 'text-2xl sm:text-3xl' : 'text-lg'}`}>{item.title}</h3>
+        <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+          <span className="mb-1.5 inline-block rounded-full bg-accent px-2 py-0.5 text-[10px] sm:mb-2 sm:px-2.5 sm:text-[11px] font-semibold uppercase tracking-wide text-accent-foreground">{item.ministry || item.section}</span>
+          <h3 className={`font-bold leading-snug text-white drop-shadow ${large ? 'text-xl sm:text-3xl' : 'text-sm sm:text-lg'} line-clamp-3`}>{item.title}</h3>
         </div>
       </div>
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
         {item.eventDate && <p className="mb-1 flex items-center gap-1 text-xs font-medium text-muted-foreground"><CalendarDays className="h-3.5 w-3.5" />{fmt(item.eventDate)}</p>}
-        <p className="line-clamp-3 text-sm text-foreground/75">{item.body || item.summary}</p>
-        <span className="mt-auto pt-3 text-sm font-semibold text-primary">Read more →</span>
+        <p className="line-clamp-2 text-xs text-foreground/75 sm:line-clamp-3 sm:text-sm">{item.body || item.summary}</p>
+        <span className="mt-auto pt-2 text-xs font-semibold sm:pt-3 sm:text-sm text-primary">Read more →</span>
       </div>
     </Link>
   );

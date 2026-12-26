@@ -57,7 +57,7 @@ export function ChurchHeader() {
   const linkCls = 'relative text-sm font-medium text-foreground/70 transition hover:text-primary data-[active]:text-primary data-[active]:after:absolute data-[active]:after:-bottom-1.5 data-[active]:after:left-0 data-[active]:after:h-0.5 data-[active]:after:w-full data-[active]:after:rounded data-[active]:after:bg-accent';
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex h-14 max-w-6xl sm:h-16 items-center justify-between gap-4 px-4">
         <Link to="/" className="flex min-w-0 items-center gap-2.5">
           <img src={LOGO} alt="Living Waters Church International logo" className="h-9 w-9 shrink-0 rounded-full bg-white object-contain" />
           <div className="min-w-0 leading-tight">
@@ -76,7 +76,7 @@ export function ChurchHeader() {
       {mobile && (
         <div className="border-t border-border bg-background px-4 pb-4 lg:hidden">
           <nav className="flex flex-col py-2">
-            {[...PRIMARY, ...MORE].map(i => <NavLink key={i.label} item={i} onClick={() => setMobile(false)} className="border-b border-border/60 py-3 text-base text-foreground/80 data-[active]:font-semibold data-[active]:text-primary" />)}
+            {[...PRIMARY, ...MORE].map(i => <NavLink key={i.label} item={i} onClick={() => setMobile(false)} className="border-b border-border/60 py-2.5 text-[15px] text-foreground/80 data-[active]:font-semibold data-[active]:text-primary" />)}
           </nav>
           <ClientOnly fallback={null}><MemberBar /></ClientOnly>
         </div>
@@ -87,8 +87,8 @@ export function ChurchHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 bg-primary text-primary-foreground">
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:grid-cols-3">
+    <footer className="mt-10 bg-primary sm:mt-16 text-primary-foreground">
+      <div className="mx-auto grid max-w-6xl gap-5 px-4 py-8 sm:py-10 sm:grid-cols-3">
         <div className="flex items-start gap-3">
           <img src={LOGO} alt="" className="h-12 w-12 rounded-full bg-white object-contain" />
           <div><p className="font-bold">Thyolo Living Waters Church</p><p className="text-sm text-primary-foreground/70">A branch of Living Waters Church International</p></div>
@@ -104,7 +104,7 @@ export function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       <ChurchHeader />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-3 py-5 sm:px-4 sm:py-8">{children}</main>
       <SiteFooter />
     </div>
   );

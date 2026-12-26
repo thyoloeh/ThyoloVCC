@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { ChurchHeader, LOGO, SiteFooter } from '../components/ChurchHeader';
 import { PostCard } from '../components/PostCard';
@@ -25,13 +25,12 @@ function Hero() {
     <section className="relative overflow-hidden bg-gradient-to-br from-primary via-[hsl(224_70%_36%)] to-[hsl(212_80%_48%)] text-primary-foreground">
       <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-accent/25 blur-3xl" />
       <img src={LOGO} alt="" className="pointer-events-none absolute -bottom-20 -right-16 h-80 w-80 rounded-full opacity-10 sm:h-[28rem] sm:w-[28rem]" />
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24">
-        <p className="font-serif text-lg italic text-accent">Faith • Worship • Fellowship</p>
-        <h1 className="mt-2 max-w-2xl text-3xl font-extrabold leading-tight sm:text-5xl">Welcome to Thyolo Victory Christian Centre</h1>
-        <p className="mt-4 max-w-xl text-primary-foreground/80">Spearheading revival in Thyolo District and beyond. Together in Christ, transforming lives.</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/section/$slug" params={{ slug: 'events' }} className="flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground shadow-lg transition hover:brightness-105">Upcoming events <ArrowRight className="h-4 w-4" /></Link>
-          <Link to="/visit" className="flex items-center gap-2 rounded-full px-6 py-3 font-semibold ring-1 ring-white/40 transition hover:bg-white/10"><MapPin className="h-4 w-4" /> Visit us</Link>
+      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="relative mx-auto max-w-6xl px-4 py-10 sm:py-24">
+        <p className="font-serif text-base italic text-accent sm:text-lg">Faith • Worship • Fellowship</p>
+        <h1 className="mt-2 max-w-2xl text-2xl font-extrabold leading-tight sm:text-5xl">Welcome to Thyolo Victory Christian Centre</h1>
+        <p className="mt-3 max-w-xl text-sm text-primary-foreground/80 sm:mt-4 sm:text-base">Spearheading revival in Thyolo District and beyond. Together in Christ, transforming lives.</p>
+        <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
+          <Link to="/section/$slug" params={{ slug: 'events' }} className="flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground sm:px-6 sm:py-3 sm:text-base shadow-lg transition hover:brightness-105">Upcoming events <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </motion.div>
     </section>
@@ -41,21 +40,21 @@ function Hero() {
 function FeedSection({ f, items }: { f: (typeof FEATURED)[number]; items: ContentItem[] }) {
   const [lead, ...rest] = items;
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-14">
-      <div className="mb-6 flex items-end justify-between gap-4">
+    <section className="mx-auto max-w-6xl px-4 pt-8 sm:pt-14">
+      <div className="mb-4 flex items-end sm:mb-6 justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-foreground/60">Latest</p>
-          <h2 className="text-2xl font-bold text-primary sm:text-3xl">{f.title}</h2>
-          <p className="text-sm text-muted-foreground">{f.blurb}</p>
+          <h2 className="text-xl font-bold text-primary sm:text-3xl">{f.title}</h2>
+          <p className="hidden text-sm text-muted-foreground sm:block">{f.blurb}</p>
         </div>
         <Link to="/section/$slug" params={{ slug: f.slug }} className="shrink-0 text-sm font-semibold text-primary hover:underline">View all →</Link>
       </div>
       {!lead ? (
         <p className="rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">Nothing posted yet. Check back soon.</p>
       ) : (
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3 md:gap-5">
           <div className="md:col-span-2"><PostCard item={lead} large /></div>
-          <div className="grid gap-5">{rest.slice(0, 2).map(i => <PostCard key={i.id} item={i} />)}</div>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-1 md:gap-5">{rest.slice(0, 2).map(i => <PostCard key={i.id} item={i} />)}</div>
         </div>
       )}
     </section>

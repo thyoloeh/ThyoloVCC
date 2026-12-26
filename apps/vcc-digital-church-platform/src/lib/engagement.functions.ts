@@ -3,7 +3,7 @@ import { publicFn, ZiteError } from 'zitejs/start';
 import { zite } from 'zitejs/db';
 import { findMember, requireMember } from './member.server';
 
-export const REACTIONS = ['🙏', '❤️', '🙌', '🔥', '😊', '😮'] as const;
+export const REACTIONS = ['👍', '🙏', '❤️', '🙌', '🔥', '😊', '😮'] as const;
 const first = (v: string | string[] | undefined) => [v ?? []].flat()[0];
 type Counts = Record<string, number>;
 

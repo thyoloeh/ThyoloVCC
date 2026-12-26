@@ -3,7 +3,7 @@ import { Engagement } from '../components/Engagement';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { ArrowLeft, CalendarDays } from 'lucide-react';
 import { PageShell } from '../components/ChurchHeader';
-import { getContent } from '../lib/content.functions';
+import { getContent, WORD_PARTS } from '../lib/content.functions';
 
 const contentQuery = (id: string) =>
   queryOptions({ queryKey: ['churchContent', 'detail', id], queryFn: () => getContent({ data: { id } }) });
@@ -26,14 +26,23 @@ function ContentPage() {
   if (!item) return null;
   return (
     <PageShell>
-      <button onClick={() => router.history.back()} className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-primary"><ArrowLeft className="h-4 w-4" /> Back</button>
+      <button onClick={() => router.history.back()} className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-primary"><ArrowLeft className="h-4 w-4" /> Back</button>
       <article className="overflow-hidden rounded-2xl border border-border bg-card shadow-md" style={item.colour ? { borderTop: `8px solid ${item.colour}` } : undefined}>
-        {item.imageUrl && <img src={item.imageUrl} alt="" className="max-h-96 w-full object-cover" />}
-        <div className="p-5 sm:p-8">
+        {item.imageUrl && <img src={item.imageUrl} alt="" className="max-h-64 w-full object-cover sm:max-h-96" />}
+        <div className="p-4 sm:p-8">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{item.section}{item.ministry ? ` · ${item.ministry}` : ''}</p>
-          <h2 className="mt-1 text-3xl font-bold text-primary" style={item.colour ? { color: item.colour } : undefined}>{item.title}</h2>
+          <h2 className="mt-1 text-2xl font-bold sm:text-3xl text-primary" style={item.colour ? { color: item.colour } : undefined}>{item.title}</h2>
           {item.eventDate && <p className="mt-2 flex items-center gap-1 text-sm text-muted-foreground"><CalendarDays className="h-4 w-4" />{item.eventDate}</p>}
-          <div className="mt-4 whitespace-pre-wrap leading-relaxed">{item.body}</div>
+          {item.section === 'Word & Worship' && WORD_PARTS.some(([k]) => item[k].trim()) ? (
+            <div className="mt-5 space-y-5">
+              {WORD_PARTS.filter(([k]) => item[k].trim()).map(([k, label]) => (
+                <section key={k} className={k === 'mainScripture' ? 'rounded-xl border-l-4 border-accent bg-accent/10 p-4' : ''}>
+                  <h3 className="mb-1.5 text-sm font-bold uppercase tracking-wide text-primary">{label}</h3>
+                  <p className={`whitespace-pre-wrap leading-relaxed ${k === 'mainScripture' ? 'font-serif text-lg italic' : ''}`}>{item[k]}</p>
+                </section>
+              ))}
+            </div>
+          ) : <div className="mt-4 whitespace-pre-wrap leading-relaxed">{item.body}</div>}
         </div>
       </article>
       <ClientOnly fallback={null}><Engagement contentId={item.id} /></ClientOnly>

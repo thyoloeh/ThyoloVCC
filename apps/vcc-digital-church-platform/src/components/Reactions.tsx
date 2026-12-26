@@ -18,13 +18,13 @@ export function ReactionBar({ counts, mine, onReact, compact }: {
       ))}
       <div className="relative">
         <button onClick={() => setOpen(o => !o)} className={`rounded-full bg-muted text-muted-foreground ring-1 ring-border hover:bg-muted/70 ${size}`}>
-          {mine ? 'Change' : '＋ React'}
+          {mine ? 'Change' : '👍 Like / React'}
         </button>
         {open && (
-          <div className="absolute bottom-full left-0 z-20 mb-1 flex gap-1 rounded-full border border-border bg-card p-1 shadow-lg">
+          <div className="absolute bottom-full left-0 z-20 mb-1 flex max-w-[calc(100vw-2rem)] flex-wrap gap-1 rounded-full border border-border bg-card p-1 shadow-lg">
             {REACTIONS.map(r => (
               <button key={r} onClick={() => { onReact(r); setOpen(false); }}
-                className={`grid h-9 w-9 place-items-center rounded-full text-xl transition hover:scale-125 ${mine === r ? 'bg-primary/10' : ''}`}>{r}</button>
+                className={`grid h-8 w-8 place-items-center sm:h-9 sm:w-9 rounded-full text-xl transition hover:scale-125 ${mine === r ? 'bg-primary/10' : ''}`}>{r}</button>
             ))}
           </div>
         )}
@@ -33,7 +33,7 @@ export function ReactionBar({ counts, mine, onReact, compact }: {
   );
 }
 
-const EMOJIS = ['🙏', '❤️', '🙌', '🔥', '😊', '😂', '😮', '👏', '✝️', '📖', '🎉', '💯'];
+const EMOJIS = ['👍', '🙏', '❤️', '🙌', '🔥', '😊', '😂', '😮', '👏', '✝️', '📖', '🎉', '💯'];
 
 export function EmojiPicker({ onPick }: { onPick: (e: string) => void }) {
   return (

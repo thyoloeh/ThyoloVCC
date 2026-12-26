@@ -44,7 +44,7 @@ function AdminPage() {
         <Button variant="outline" onClick={signOut}><LogOut className="h-4 w-4" /> Sign out</Button>
       </div>
       <Tabs defaultValue="content">
-        <TabsList><TabsTrigger value="content">Church content</TabsTrigger>
+        <TabsList className="w-full justify-start overflow-x-auto"><TabsTrigger value="content">Church content</TabsTrigger>
           <TabsTrigger value="members">Members database</TabsTrigger>
           {me.data.role === 'Super Admin' && <TabsTrigger value="admins">Administrators</TabsTrigger>}</TabsList>
         <TabsContent value="content"><ContentManager /></TabsContent>
