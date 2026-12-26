@@ -3,5 +3,11 @@
   "project": {
     "name": "Administration",
     "basePublicIdentifier": "e1e55c55077645d3"
+  },
+  "integrations": {
+    "github": {
+      "type": "github",
+      "connectionId": "svc_606462"
+    }
   }
 }
