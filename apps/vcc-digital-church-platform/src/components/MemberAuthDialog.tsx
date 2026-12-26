@@ -21,8 +21,8 @@ const signupSchema = z.object({
 
 const blank = { name: '', phone: '', password: '', confirm: '' };
 
-export function MemberAuthDialog({ open, onOpenChange, onDone }: { open: boolean; onOpenChange: (o: boolean) => void; onDone: () => void }) {
-  const [mode, setMode] = useState<'signup' | 'signin'>('signup');
+export function MemberAuthDialog({ open, onOpenChange, onDone, initialMode = 'signup' }: { open: boolean; onOpenChange: (o: boolean) => void; onDone: () => void; initialMode?: 'signup' | 'signin' }) {
+  const [mode, setMode] = useState<'signup' | 'signin'>(initialMode);
   const [form, setForm] = useState(blank);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const set = (k: keyof typeof blank) => (v: string) => setForm(f => ({ ...f, [k]: v }));
@@ -47,11 +47,11 @@ export function MemberAuthDialog({ open, onOpenChange, onDone }: { open: boolean
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Join the conversation</DialogTitle>
-          <DialogDescription>Create a free account to comment and react to church posts.</DialogDescription>
+          <DialogTitle>{mode === 'signup' ? 'Register as a member' : 'Member sign in'}</DialogTitle>
+          <DialogDescription>Members can comment, react and fill in the member registration form.</DialogDescription>
         </DialogHeader>
         <Tabs value={mode} onValueChange={v => { setMode(v as 'signup' | 'signin'); setErrors({}); }}>
-          <TabsList className="grid w-full grid-cols-2"><TabsTrigger value="signup">Create account</TabsTrigger><TabsTrigger value="signin">Sign in</TabsTrigger></TabsList>
+          <TabsList className="grid w-full grid-cols-2"><TabsTrigger value="signup">Register</TabsTrigger><TabsTrigger value="signin">Sign in</TabsTrigger></TabsList>
         </Tabs>
         <form className="space-y-3" onSubmit={e => { e.preventDefault(); go(); }}>
           {mode === 'signup' && <div className="space-y-1"><Label>Full name</Label><Input value={form.name} onChange={e => set('name')(e.target.value)} />{err('name')}</div>}
@@ -59,7 +59,7 @@ export function MemberAuthDialog({ open, onOpenChange, onDone }: { open: boolean
           <div className="space-y-1"><Label>Password</Label><PasswordInput value={form.password} onChange={e => set('password')(e.target.value)} />{err('password')}</div>
           {mode === 'signup' && <div className="space-y-1"><Label>Confirm password</Label><PasswordInput value={form.confirm} onChange={e => set('confirm')(e.target.value)} />{err('confirm')}</div>}
           <Button type="submit" className="w-full" disabled={submit.isPending}>
-            {submit.isPending && <Loader2 className="h-4 w-4 animate-spin" />} {mode === 'signup' ? 'Create account' : 'Sign in'}
+            {submit.isPending && <Loader2 className="h-4 w-4 animate-spin" />} {mode === 'signup' ? 'Register' : 'Sign in'}
           </Button>
         </form>
       </DialogContent>

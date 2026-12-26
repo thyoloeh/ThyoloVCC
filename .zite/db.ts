@@ -70,6 +70,7 @@
 //   "CommentsMembers" — columns: "commentsId", "membersId" (joins "Comments" and "Members")
 //   "ChurchContentReactions" — columns: "churchContentId", "reactionsId" (joins "Church Content" and "Reactions")
 //   "MembersReactions" — columns: "membersId", "reactionsId" (joins "Members" and "Reactions")
+//   "MemberRegistrationsMembers" — columns: "memberRegistrationsId", "membersId" (joins "Member Registrations" and "Members")
 import { createTableClient, createSqlClient, createAuthClient } from 'zitejs/runtime';
 
 /** An attachment as returned when reading a record. */
@@ -184,6 +185,8 @@ export type MembersRecordType = {
   comments?: string | string[];
   /** Links to reactions ("Reactions"). "Reactions" */
   reactions?: string | string[];
+  /** Links to memberRegistrations ("Member Registrations"). "Member Registrations" */
+  memberRegistrations?: string | string[];
 };
 
 /** What you may write when creating or updating a record in the "Members" table. */
@@ -195,6 +198,7 @@ export type MembersRecordInput = {
   memberSessions: string | string[] | null;
   comments: string | string[] | null;
   reactions: string | string[] | null;
+  memberRegistrations: string | string[] | null;
 };
 
 /** A record in the "Member Sessions" table, as it is read back. */
@@ -226,6 +230,7 @@ export type CommentsRecordType = {
   member?: string | string[];
   /** Read-only. "Posted At". Auto-set when record was created (ISO 8601) */
   postedAt?: string;
+  parentId?: string;
 };
 
 /** What you may write when creating or updating a record in the "Comments" table. */
@@ -233,6 +238,7 @@ export type CommentsRecordInput = {
   text: string | null;
   content: string | string[] | null;
   member: string | string[] | null;
+  parentId: string | null;
 };
 
 /** A record in the "Reactions" table, as it is read back. */
@@ -245,6 +251,7 @@ export type ReactionsRecordType = {
   content?: string | string[];
   /** Links to members ("Members"). "Member" */
   member?: string | string[];
+  commentId?: string;
 };
 
 /** What you may write when creating or updating a record in the "Reactions" table. */
@@ -253,6 +260,49 @@ export type ReactionsRecordInput = {
   reaction: "Amen" | "Love" | "Praying" | "Praise" | string | null;
   content: string | string[] | null;
   member: string | string[] | null;
+  commentId: string | null;
+};
+
+/** A record in the "Member Registrations" table, as it is read back. */
+export type MemberRegistrationsRecordType = {
+  id: string;
+  /** Primary field. "Full Name" */
+  fullName?: string;
+  memberKey?: string;
+  /** Links to members ("Members"). "Member" */
+  member?: string | string[];
+  sex?: "Male" | "Female" | string;
+  currentDistrict?: string;
+  /** "Date of Birth". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  dateOfBirth?: string;
+  contactNumber?: string;
+  currentVillage?: string;
+  nearestLandmark?: string;
+  homeCell?: string;
+  homeDistrict?: string;
+  homeVillage?: string;
+  nextOfKinName?: string;
+  nextOfKinPhone?: string;
+  /** Read-only. "Last Submitted". Auto-set when record was last modified (ISO 8601) */
+  lastSubmitted?: string;
+};
+
+/** What you may write when creating or updating a record in the "Member Registrations" table. */
+export type MemberRegistrationsRecordInput = {
+  fullName: string | null;
+  memberKey: string | null;
+  member: string | string[] | null;
+  sex: "Male" | "Female" | string | null;
+  currentDistrict: string | null;
+  dateOfBirth: string | Date | null;
+  contactNumber: string | null;
+  currentVillage: string | null;
+  nearestLandmark: string | null;
+  homeCell: string | null;
+  homeDistrict: string | null;
+  homeVillage: string | null;
+  nextOfKinName: string | null;
+  nextOfKinPhone: string | null;
 };
 
 export interface ZiteAuthUser {
@@ -272,6 +322,7 @@ export const zite = {
   memberSessions: createTableClient<MemberSessionsRecordType, MemberSessionsRecordInput>('MemberSessions'), // "Member Sessions"
   comments: createTableClient<CommentsRecordType, CommentsRecordInput>('Comments'), // "Comments"
   reactions: createTableClient<ReactionsRecordType, ReactionsRecordInput>('Reactions'), // "Reactions"
+  memberRegistrations: createTableClient<MemberRegistrationsRecordType, MemberRegistrationsRecordInput>('MemberRegistrations'), // "Member Registrations"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

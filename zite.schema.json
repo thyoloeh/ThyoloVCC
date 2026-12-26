@@ -397,6 +397,20 @@
               "inverseFieldId": "f5DM4jyteB7"
             }
           }
+        },
+        {
+          "id": "fqoLzjhguVY",
+          "sdkName": "memberRegistrations",
+          "definition": {
+            "name": "Member Registrations",
+            "type": "linked_record",
+            "template": {
+              "tableId": "trdjWq6SwXs",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "f4erHYssobC"
+            }
+          }
         }
       ]
     },
@@ -501,6 +515,15 @@
               "displayTimeZone": false
             }
           }
+        },
+        {
+          "id": "ftZFYCHN6sh",
+          "sdkName": "parentId",
+          "definition": {
+            "name": "Parent Id",
+            "type": "single_line_text",
+            "template": {}
+          }
         }
       ]
     },
@@ -577,6 +600,184 @@
               "isInverse": false,
               "allowMultiple": true,
               "inverseFieldId": "f31EzAb1vzr"
+            }
+          }
+        },
+        {
+          "id": "ff4oADXNMrK",
+          "sdkName": "commentId",
+          "definition": {
+            "name": "Comment Id",
+            "type": "single_line_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "trdjWq6SwXs",
+      "sdkName": "memberRegistrations",
+      "name": "Member Registrations",
+      "primaryFieldId": "fpQoes9NVE7",
+      "fields": [
+        {
+          "id": "fpQoes9NVE7",
+          "sdkName": "fullName",
+          "definition": {
+            "name": "Full Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1rG7qREKgW",
+          "sdkName": "memberKey",
+          "definition": {
+            "name": "Member Key",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4erHYssobC",
+          "sdkName": "member",
+          "definition": {
+            "name": "Member",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t3PBAedG1rA",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "fqoLzjhguVY"
+            }
+          }
+        },
+        {
+          "id": "fueRffRjHNG",
+          "sdkName": "sex",
+          "definition": {
+            "name": "Sex",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "5MFX",
+                  "label": "Male",
+                  "color": "purple"
+                },
+                {
+                  "value": "c4xP",
+                  "label": "Female",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "feLR8vgBvBc",
+          "sdkName": "currentDistrict",
+          "definition": {
+            "name": "Current District",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f91Asr8zikJ",
+          "sdkName": "dateOfBirth",
+          "definition": {
+            "name": "Date of Birth",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fdwZmf4L7NF",
+          "sdkName": "contactNumber",
+          "definition": {
+            "name": "Contact Number",
+            "type": "phone_number",
+            "template": {}
+          }
+        },
+        {
+          "id": "f7Rd6y18Jg5",
+          "sdkName": "currentVillage",
+          "definition": {
+            "name": "Current Village",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fvZtv4j5pL4",
+          "sdkName": "nearestLandmark",
+          "definition": {
+            "name": "Nearest Landmark",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fu9WkGA6c8x",
+          "sdkName": "homeCell",
+          "definition": {
+            "name": "Home Cell",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fioSiVGPiwn",
+          "sdkName": "homeDistrict",
+          "definition": {
+            "name": "Home District",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f6mdQCcynT4",
+          "sdkName": "homeVillage",
+          "definition": {
+            "name": "Home Village",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f6xZ5s6Vd4z",
+          "sdkName": "nextOfKinName",
+          "definition": {
+            "name": "Next of Kin Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fmsxtAMnCiG",
+          "sdkName": "nextOfKinPhone",
+          "definition": {
+            "name": "Next of Kin Phone",
+            "type": "phone_number",
+            "template": {}
+          }
+        },
+        {
+          "id": "fwiEdgj5reN",
+          "sdkName": "lastSubmitted",
+          "definition": {
+            "name": "Last Submitted",
+            "type": "updated_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
             }
           }
         }

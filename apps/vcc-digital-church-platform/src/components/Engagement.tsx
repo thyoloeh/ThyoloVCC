@@ -1,92 +1,62 @@
-import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { formatDistanceToNow } from 'date-fns';
-import { Flame, Hand, Heart, Loader2, LogOut, MessageCircle, Send, Sparkles, Trash2 } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
+import { Loader2, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
-import { Button } from '@project/components/ui/button';
-import { Textarea } from '@project/components/ui/textarea';
-import { MemberAuthDialog } from './MemberAuthDialog';
-import { addComment, deleteComment, getEngagement, react, REACTIONS } from '../lib/engagement.functions';
-import { memberLogout } from '../lib/member.functions';
-import { clearMemberToken, getMemberToken } from '../lib/session';
+import { Composer, CommentItem } from './CommentThread';
+import { ReactionBar } from './Reactions';
+import { addComment, deleteComment, getEngagement, react, type REACTIONS } from '../lib/engagement.functions';
+import { getMemberToken } from '../lib/session';
 
-const ICONS = { Amen: Hand, Love: Heart, Praying: Sparkles, Praise: Flame } as const;
 type Reaction = (typeof REACTIONS)[number];
 
 export function Engagement({ contentId }: { contentId: string }) {
   const qc = useQueryClient();
-  const [token, setTok] = useState(getMemberToken);
-  const [authOpen, setAuthOpen] = useState(false);
-  const [text, setText] = useState('');
-  const key = ['comments', contentId, token];
-  const { data, isLoading } = useQuery({ queryKey: key, queryFn: () => getEngagement({ data: { contentId, token } }) });
+  const token = getMemberToken();
+  const { data, isLoading } = useQuery({ queryKey: ['comments', contentId, token], queryFn: () => getEngagement({ data: { contentId, token } }) });
   const refresh = () => qc.invalidateQueries({ queryKey: ['comments', contentId] });
   const me = data?.me;
-  const needAccount = () => { if (!me) { setAuthOpen(true); return true; } return false; };
 
   const reactM = useMutation({
-    mutationFn: (reaction: Reaction) => react({ data: { token, contentId, reaction } }),
+    mutationFn: (v: { reaction: Reaction; commentId?: string }) => react({ data: { token, contentId, ...v } }),
     onSuccess: refresh, onError: e => toast.error(e.message),
   });
   const comment = useMutation({
-    mutationFn: () => addComment({ data: { token, contentId, text } }),
-    onSuccess: async () => { await refresh(); setText(''); }, onError: e => toast.error(e.message),
+    mutationFn: (v: { text: string; parentId?: string }) => addComment({ data: { token, contentId, ...v } }),
+    onSuccess: refresh, onError: e => toast.error(e.message),
   });
   const remove = useMutation({
     mutationFn: (id: string) => deleteComment({ data: { token, id } }),
     onSuccess: refresh, onError: e => toast.error(e.message),
   });
-  const signOut = async () => { await memberLogout({ data: { token } }).catch(() => {}); clearMemberToken(); setTok(''); };
 
-  const pending = reactM.isPending ? reactM.variables : null;
-  const mine = pending ? (data?.mine === pending ? null : pending) : data?.mine;
+  const all = data?.comments ?? [];
+  const top = all.filter(c => !c.parentId);
+  const repliesOf = (id: string) => all.filter(c => c.parentId === id);
 
   return (
-    <section className="mt-5 space-y-4 rounded-2xl border border-border bg-card p-5 shadow-md">
-      <div className="flex flex-wrap gap-2">
-        {REACTIONS.map(r => {
-          const Icon = ICONS[r];
-          const count = (data?.counts[r] ?? 0) + (pending ? (r === mine ? 1 : 0) - (r === data?.mine ? 1 : 0) : 0);
-          return (
-            <button key={r} onClick={() => !needAccount() && reactM.mutate(r)} disabled={reactM.isPending}
-              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold ring-1 transition ${mine === r ? 'bg-primary text-primary-foreground ring-primary' : 'bg-background text-primary ring-border hover:bg-muted'}`}>
-              <Icon className="h-4 w-4" /> {r} <span className="opacity-70">{count}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="flex items-center justify-between">
-        <h3 className="flex items-center gap-2 font-bold text-primary"><MessageCircle className="h-4 w-4" /> Comments ({data?.comments.length ?? 0})</h3>
-        {me && <button onClick={signOut} className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"><LogOut className="h-3 w-3" /> {me.name} · Sign out</button>}
+    <section className="mt-5 space-y-4 rounded-2xl border border-border bg-card p-4 shadow-md sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+        {me ? <ReactionBar counts={data?.counts ?? {}} mine={data?.mine ?? null} onReact={r => reactM.mutate({ reaction: r })} />
+          : <div className="flex gap-2 text-sm">{Object.entries(data?.counts ?? {}).map(([e, n]) => <span key={e}>{e} {n}</span>)}</div>}
+        <span className="flex items-center gap-1 text-sm text-muted-foreground"><MessageCircle className="h-4 w-4" /> {all.length}</span>
       </div>
 
       {isLoading ? <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /> : (
-        <ul className="space-y-3">
-          {data?.comments.map(c => (
-            <li key={c.id} className="rounded-xl bg-muted/60 p-3">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-semibold">{c.author} <span className="font-normal text-muted-foreground">· {c.postedAt ? formatDistanceToNow(new Date(c.postedAt), { addSuffix: true }) : ''}</span></p>
-                {c.isMine && <button aria-label="Delete comment" onClick={() => remove.mutate(c.id)}><Trash2 className="h-3.5 w-3.5 text-destructive" /></button>}
-              </div>
-              <p className="mt-1 whitespace-pre-wrap text-sm">{c.text}</p>
-            </li>
+        <div className="space-y-4">
+          {top.map(c => (
+            <CommentItem key={c.id} c={c} replies={repliesOf(c.id)} canAct={!!me} replyPending={comment.isPending}
+              onReact={(commentId, reaction) => reactM.mutate({ commentId, reaction })}
+              onReply={(parentId, text) => comment.mutateAsync({ parentId, text })}
+              onDelete={id => remove.mutate(id)} />
           ))}
-          {data?.comments.length === 0 && <p className="text-sm text-muted-foreground">Be the first to comment.</p>}
-        </ul>
+          {top.length === 0 && <p className="text-sm text-muted-foreground">No comments yet.</p>}
+        </div>
       )}
 
-      {me ? (
-        <form className="flex items-end gap-2" onSubmit={e => { e.preventDefault(); if (text.trim()) comment.mutate(); }}>
-          <Textarea rows={2} placeholder="Write a comment…" value={text} maxLength={1000} onChange={e => setText(e.target.value)} />
-          <Button type="submit" size="icon" disabled={comment.isPending || !text.trim()} aria-label="Post comment">
-            {comment.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-          </Button>
-        </form>
-      ) : (
-        <Button variant="outline" className="w-full" onClick={() => setAuthOpen(true)}>Want to comment? Create an account or sign in</Button>
-      )}
-      <MemberAuthDialog open={authOpen} onOpenChange={setAuthOpen} onDone={() => setTok(getMemberToken())} />
+      {me ? <Composer placeholder={`Write a comment as ${me.name}…`} pending={comment.isPending} onSend={text => comment.mutateAsync({ text })} />
+        : <p className="rounded-xl bg-muted p-3 text-center text-sm text-muted-foreground">
+            Only registered members can comment and react. <Link to="/" className="font-semibold text-primary underline">Register or sign in on the home page</Link>.
+          </p>}
     </section>
   );
 }

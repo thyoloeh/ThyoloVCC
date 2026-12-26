@@ -9,6 +9,7 @@ import { PageShell } from '../components/ChurchHeader';
 import { LoginForm } from '../components/LoginForm';
 import { ContentManager } from '../components/ContentManager';
 import { AdminsManager } from '../components/AdminsManager';
+import { MembersDatabase } from '../components/MembersDatabase';
 import { adminLogout, adminMe } from '../lib/admin.functions';
 import { clearToken, getToken } from '../lib/session';
 
@@ -44,8 +45,10 @@ function AdminPage() {
       </div>
       <Tabs defaultValue="content">
         <TabsList><TabsTrigger value="content">Church content</TabsTrigger>
+          <TabsTrigger value="members">Members database</TabsTrigger>
           {me.data.role === 'Super Admin' && <TabsTrigger value="admins">Administrators</TabsTrigger>}</TabsList>
         <TabsContent value="content"><ContentManager /></TabsContent>
+        <TabsContent value="members"><MembersDatabase /></TabsContent>
         {me.data.role === 'Super Admin' && <TabsContent value="admins"><AdminsManager meId={me.data.id} /></TabsContent>}
       </Tabs>
     </div>
