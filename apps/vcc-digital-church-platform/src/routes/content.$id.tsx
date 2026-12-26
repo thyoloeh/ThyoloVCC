@@ -1,4 +1,5 @@
-import { createFileRoute, Link, notFound, useRouter } from '@tanstack/react-router';
+import { ClientOnly, createFileRoute, Link, notFound, useRouter } from '@tanstack/react-router';
+import { Engagement } from '../components/Engagement';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { ArrowLeft, CalendarDays } from 'lucide-react';
 import { PageShell } from '../components/ChurchHeader';
@@ -36,6 +37,7 @@ function ContentPage() {
           <div className="mt-4 whitespace-pre-wrap leading-relaxed">{item.body}</div>
         </div>
       </article>
+      <ClientOnly fallback={null}><Engagement contentId={item.id} /></ClientOnly>
     </PageShell>
   );
 }

@@ -281,6 +281,304 @@
             "type": "single_line_text",
             "template": {}
           }
+        },
+        {
+          "id": "fjdmXnAiHz8",
+          "sdkName": "comments",
+          "definition": {
+            "name": "Comments",
+            "type": "linked_record",
+            "template": {
+              "tableId": "te8jZkV2fm6",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "feWkz3zYEyr"
+            }
+          }
+        },
+        {
+          "id": "ftafjnWTpx3",
+          "sdkName": "reactions",
+          "definition": {
+            "name": "Reactions",
+            "type": "linked_record",
+            "template": {
+              "tableId": "txvQdnJywUz",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "f42PpHgEgSz"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t3PBAedG1rA",
+      "sdkName": "members",
+      "name": "Members",
+      "primaryFieldId": "f7eUbdN5VTw",
+      "fields": [
+        {
+          "id": "f7eUbdN5VTw",
+          "sdkName": "name",
+          "definition": {
+            "name": "Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fuJbNwfkKoH",
+          "sdkName": "phone",
+          "definition": {
+            "name": "Phone",
+            "type": "phone_number",
+            "template": {}
+          }
+        },
+        {
+          "id": "fvuQPAL5Dxf",
+          "sdkName": "passwordHash",
+          "definition": {
+            "name": "Password Hash",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fx2S29AEefS",
+          "sdkName": "active",
+          "definition": {
+            "name": "Active",
+            "type": "checkbox",
+            "template": {
+              "defaultValue": true
+            }
+          }
+        },
+        {
+          "id": "f3kETQXPi83",
+          "sdkName": "memberSessions",
+          "definition": {
+            "name": "Member Sessions",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tbUpCqVf4rU",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "fc4WbYvue8F"
+            }
+          }
+        },
+        {
+          "id": "fhg9cxvPoZM",
+          "sdkName": "comments",
+          "definition": {
+            "name": "Comments",
+            "type": "linked_record",
+            "template": {
+              "tableId": "te8jZkV2fm6",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "fuGq4Ue4GaT"
+            }
+          }
+        },
+        {
+          "id": "f31EzAb1vzr",
+          "sdkName": "reactions",
+          "definition": {
+            "name": "Reactions",
+            "type": "linked_record",
+            "template": {
+              "tableId": "txvQdnJywUz",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "f5DM4jyteB7"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tbUpCqVf4rU",
+      "sdkName": "memberSessions",
+      "name": "Member Sessions",
+      "primaryFieldId": "fvpPe2NbWRo",
+      "fields": [
+        {
+          "id": "fvpPe2NbWRo",
+          "sdkName": "token",
+          "definition": {
+            "name": "Token",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fc4WbYvue8F",
+          "sdkName": "member",
+          "definition": {
+            "name": "Member",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t3PBAedG1rA",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "f3kETQXPi83"
+            }
+          }
+        },
+        {
+          "id": "ftP6j8CVLiu",
+          "sdkName": "expiresAt",
+          "definition": {
+            "name": "Expires At",
+            "type": "datetime",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "te8jZkV2fm6",
+      "sdkName": "comments",
+      "name": "Comments",
+      "primaryFieldId": "fhUJbBrNBbu",
+      "fields": [
+        {
+          "id": "fhUJbBrNBbu",
+          "sdkName": "text",
+          "definition": {
+            "name": "Text",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "feWkz3zYEyr",
+          "sdkName": "content",
+          "definition": {
+            "name": "Content",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t2tpfEY2QaL",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "fjdmXnAiHz8"
+            }
+          }
+        },
+        {
+          "id": "fuGq4Ue4GaT",
+          "sdkName": "member",
+          "definition": {
+            "name": "Member",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t3PBAedG1rA",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "fhg9cxvPoZM"
+            }
+          }
+        },
+        {
+          "id": "fgEXqookVcH",
+          "sdkName": "postedAt",
+          "definition": {
+            "name": "Posted At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "txvQdnJywUz",
+      "sdkName": "reactions",
+      "name": "Reactions",
+      "primaryFieldId": "fdN9ZkhYuH2",
+      "fields": [
+        {
+          "id": "fdN9ZkhYuH2",
+          "sdkName": "key",
+          "definition": {
+            "name": "Key",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "frVAXFYGvbW",
+          "sdkName": "reaction",
+          "definition": {
+            "name": "Reaction",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "ptWh",
+                  "label": "Amen",
+                  "color": "purple"
+                },
+                {
+                  "value": "3ULd",
+                  "label": "Love",
+                  "color": "orange"
+                },
+                {
+                  "value": "4MV1",
+                  "label": "Praying",
+                  "color": "blue"
+                },
+                {
+                  "value": "bUb3",
+                  "label": "Praise",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f42PpHgEgSz",
+          "sdkName": "content",
+          "definition": {
+            "name": "Content",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t2tpfEY2QaL",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "ftafjnWTpx3"
+            }
+          }
+        },
+        {
+          "id": "f5DM4jyteB7",
+          "sdkName": "member",
+          "definition": {
+            "name": "Member",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t3PBAedG1rA",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "f31EzAb1vzr"
+            }
+          }
         }
       ]
     }

@@ -65,6 +65,11 @@
 //
 // Link tables for zite.sql() JOINs (use these exact names):
 //   "AdminSessionsAdministrators" — columns: "adminSessionsId", "administratorsId" (joins "Admin Sessions" and "Administrators")
+//   "MemberSessionsMembers" — columns: "memberSessionsId", "membersId" (joins "Member Sessions" and "Members")
+//   "ChurchContentComments" — columns: "churchContentId", "commentsId" (joins "Church Content" and "Comments")
+//   "CommentsMembers" — columns: "commentsId", "membersId" (joins "Comments" and "Members")
+//   "ChurchContentReactions" — columns: "churchContentId", "reactionsId" (joins "Church Content" and "Reactions")
+//   "MembersReactions" — columns: "membersId", "reactionsId" (joins "Members" and "Reactions")
 import { createTableClient, createSqlClient, createAuthClient } from 'zitejs/runtime';
 
 /** An attachment as returned when reading a record. */
@@ -144,6 +149,10 @@ export type ChurchContentRecordType = {
   eventDate?: string;
   published?: boolean;
   colour?: string;
+  /** Links to comments ("Comments"). "Comments" */
+  comments?: string | string[];
+  /** Links to reactions ("Reactions"). "Reactions" */
+  reactions?: string | string[];
 };
 
 /** What you may write when creating or updating a record in the "Church Content" table. */
@@ -157,6 +166,93 @@ export type ChurchContentRecordInput = {
   eventDate: string | Date | null;
   published: string | boolean | null;
   colour: string | null;
+  comments: string | string[] | null;
+  reactions: string | string[] | null;
+};
+
+/** A record in the "Members" table, as it is read back. */
+export type MembersRecordType = {
+  id: string;
+  /** Primary field. "Name" */
+  name?: string;
+  phone?: string;
+  passwordHash?: string;
+  active?: boolean;
+  /** Links to memberSessions ("Member Sessions"). "Member Sessions" */
+  memberSessions?: string | string[];
+  /** Links to comments ("Comments"). "Comments" */
+  comments?: string | string[];
+  /** Links to reactions ("Reactions"). "Reactions" */
+  reactions?: string | string[];
+};
+
+/** What you may write when creating or updating a record in the "Members" table. */
+export type MembersRecordInput = {
+  name: string | null;
+  phone: string | null;
+  passwordHash: string | null;
+  active: string | boolean | null;
+  memberSessions: string | string[] | null;
+  comments: string | string[] | null;
+  reactions: string | string[] | null;
+};
+
+/** A record in the "Member Sessions" table, as it is read back. */
+export type MemberSessionsRecordType = {
+  id: string;
+  /** Primary field. "Token" */
+  token?: string;
+  /** Links to members ("Members"). "Member" */
+  member?: string | string[];
+  /** "Expires At". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  expiresAt?: string;
+};
+
+/** What you may write when creating or updating a record in the "Member Sessions" table. */
+export type MemberSessionsRecordInput = {
+  token: string | null;
+  member: string | string[] | null;
+  expiresAt: string | Date | null;
+};
+
+/** A record in the "Comments" table, as it is read back. */
+export type CommentsRecordType = {
+  id: string;
+  /** Primary field. "Text" */
+  text?: string;
+  /** Links to churchContent ("Church Content"). "Content" */
+  content?: string | string[];
+  /** Links to members ("Members"). "Member" */
+  member?: string | string[];
+  /** Read-only. "Posted At". Auto-set when record was created (ISO 8601) */
+  postedAt?: string;
+};
+
+/** What you may write when creating or updating a record in the "Comments" table. */
+export type CommentsRecordInput = {
+  text: string | null;
+  content: string | string[] | null;
+  member: string | string[] | null;
+};
+
+/** A record in the "Reactions" table, as it is read back. */
+export type ReactionsRecordType = {
+  id: string;
+  /** Primary field. "Key" */
+  key?: string;
+  reaction?: "Amen" | "Love" | "Praying" | "Praise" | string;
+  /** Links to churchContent ("Church Content"). "Content" */
+  content?: string | string[];
+  /** Links to members ("Members"). "Member" */
+  member?: string | string[];
+};
+
+/** What you may write when creating or updating a record in the "Reactions" table. */
+export type ReactionsRecordInput = {
+  key: string | null;
+  reaction: "Amen" | "Love" | "Praying" | "Praise" | string | null;
+  content: string | string[] | null;
+  member: string | string[] | null;
 };
 
 export interface ZiteAuthUser {
@@ -172,6 +268,10 @@ export const zite = {
   administrators: createTableClient<AdministratorsRecordType, AdministratorsRecordInput>('Administrators'), // "Administrators"
   adminSessions: createTableClient<AdminSessionsRecordType, AdminSessionsRecordInput>('AdminSessions'), // "Admin Sessions"
   churchContent: createTableClient<ChurchContentRecordType, ChurchContentRecordInput>('ChurchContent'), // "Church Content"
+  members: createTableClient<MembersRecordType, MembersRecordInput>('Members'), // "Members"
+  memberSessions: createTableClient<MemberSessionsRecordType, MemberSessionsRecordInput>('MemberSessions'), // "Member Sessions"
+  comments: createTableClient<CommentsRecordType, CommentsRecordInput>('Comments'), // "Comments"
+  reactions: createTableClient<ReactionsRecordType, ReactionsRecordInput>('Reactions'), // "Reactions"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };
