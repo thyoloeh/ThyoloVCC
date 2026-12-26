@@ -55,11 +55,12 @@ function SectionPage() {
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">
           {items.map(i => (
-            <Link key={i.id} to="/content/$id" params={{ id: i.id }} className="overflow-hidden rounded-2xl border border-border bg-card shadow-md transition hover:shadow-lg">
+            <Link key={i.id} to="/content/$id" params={{ id: i.id }} className="overflow-hidden rounded-2xl border border-border bg-card shadow-md transition hover:shadow-lg"
+              style={i.colour ? { borderTop: `6px solid ${i.colour}`, backgroundColor: `${i.colour}14` } : undefined}>
               {i.imageUrl && <img src={i.imageUrl} alt="" className="h-40 w-full object-cover" />}
               <div className="p-4">
                 {i.ministry && <span className="text-xs font-semibold uppercase text-accent-foreground/70">{i.ministry}</span>}
-                <h3 className="text-lg font-bold text-primary">{i.title}</h3>
+                <h3 className="text-lg font-bold text-primary" style={i.colour ? { color: i.colour } : undefined}>{i.title}</h3>
                 {i.eventDate && <p className="flex items-center gap-1 text-xs text-muted-foreground"><CalendarDays className="h-3.5 w-3.5" />{i.eventDate}</p>}
                 <p className="mt-1 line-clamp-3 text-sm text-foreground/80">{i.summary}</p>
               </div>

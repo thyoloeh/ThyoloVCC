@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { Cross, Info } from 'lucide-react';
+import { Info } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 export function ChurchHeader({ children }: { children?: ReactNode }) {
@@ -9,9 +9,7 @@ export function ChurchHeader({ children }: { children?: ReactNode }) {
       <div className="relative mx-auto max-w-5xl px-4 pb-4 pt-3">
         <div className="flex items-center justify-between gap-3">
         <Link to="/" className="flex min-w-0 items-center gap-2">
-          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-accent bg-white/10">
-            <Cross className="h-4 w-4 text-accent" />
-          </div>
+          <img src="https://images.fillout.com/orgid-965266/flowpublicid-86zvbjczei/widgetid-default/dTqFCdefPByW3useMRwT5T/pasted-image-1798275874648-ykivhv9v.jpg" alt="Living Waters Church International logo" className="h-10 w-10 shrink-0 rounded-full bg-white object-contain ring-2 ring-accent" />
           <div className="min-w-0">
             <h1 className="text-sm font-bold uppercase leading-tight tracking-wide sm:text-base">Thyolo Victory Christian Centre</h1>
             <p className="font-serif text-xs italic text-accent">Faith • Worship • Fellowship</p>

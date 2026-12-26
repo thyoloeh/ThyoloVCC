@@ -5,10 +5,10 @@ import { requireAdmin } from './auth.server';
 
 export type ContentItem = {
   id: string; title: string; section: string; ministry: string; summary: string;
-  body: string; imageUrl: string; eventDate: string; published: boolean;
+  body: string; imageUrl: string; eventDate: string; published: boolean; colour: string;
 };
 
-const FIELDS = ['title', 'section', 'ministry', 'summary', 'body', 'imageUrl', 'eventDate', 'published'] as const;
+const FIELDS = ['title', 'section', 'ministry', 'summary', 'body', 'imageUrl', 'eventDate', 'published', 'colour'] as const;
 type Row = { id: string } & Partial<Record<(typeof FIELDS)[number], unknown>>;
 const toItem = (r: Row): ContentItem => ({
   id: r.id,
@@ -20,6 +20,7 @@ const toItem = (r: Row): ContentItem => ({
   imageUrl: String(r.imageUrl ?? ''),
   eventDate: String(r.eventDate ?? ''),
   published: Boolean(r.published),
+  colour: String(r.colour ?? ''),
 });
 
 export const listSectionContent = publicFn({ method: 'GET', description: 'Published content for one church section' })
@@ -48,7 +49,7 @@ export const listAllContent = publicFn({ method: 'POST', description: 'All conte
 
 const contentInput = z.object({
   title: z.string().min(1), section: z.string().min(1), ministry: z.string(), summary: z.string(),
-  body: z.string(), imageUrl: z.string(), eventDate: z.string(), published: z.boolean(),
+  body: z.string(), imageUrl: z.string(), eventDate: z.string(), published: z.boolean(), colour: z.string(),
 });
 
 export const saveContent = publicFn({ method: 'POST', description: 'Creates or updates a content item (admins)' })

@@ -16,7 +16,8 @@ import { saveContent, type ContentItem } from '../lib/content.functions';
 import { MINISTRIES, SECTIONS } from '../lib/sections';
 import { getToken } from '../lib/session';
 
-const empty = { title: '', section: 'Events & Updates', ministry: '', summary: '', body: '', imageUrl: '', eventDate: '', published: true };
+const empty = { title: '', section: 'Events & Updates', ministry: '', summary: '', body: '', imageUrl: '', eventDate: '', published: true, colour: '' };
+const COLOURS = ['#1e3a8a', '#2563eb', '#0891b2', '#16a34a', '#ca8a04', '#ea580c', '#dc2626', '#db2777', '#7c3aed', '#475569'];
 
 export function ContentDialog({ item, open, onOpenChange }: { item: ContentItem | null; open: boolean; onOpenChange: (o: boolean) => void }) {
   const qc = useQueryClient();
@@ -27,7 +28,7 @@ export function ContentDialog({ item, open, onOpenChange }: { item: ContentItem 
   const save = useMutation({
     mutationFn: () => saveContent({ data: { token: getToken(), id: item?.id, item: {
       title: form.title, section: form.section, ministry: form.ministry, summary: form.summary,
-      body: form.body, imageUrl: form.imageUrl, eventDate: form.eventDate, published: form.published } } }),
+      body: form.body, imageUrl: form.imageUrl, eventDate: form.eventDate, published: form.published, colour: form.colour } } }),
     onSuccess: async () => { await qc.invalidateQueries({ queryKey: ['churchContent'] }); toast.success('Saved'); onOpenChange(false); },
     onError: e => toast.error(e.message),
   });
@@ -60,6 +61,17 @@ export function ContentDialog({ item, open, onOpenChange }: { item: ContentItem 
               {isUploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />} {form.imageUrl ? 'Replace image' : 'Upload image'}
               <input type="file" accept="image/*" className="hidden" onChange={e => onFile(e.target.files?.[0])} />
             </label></div>
+          <div className="space-y-1"><Label>Colour</Label>
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" onClick={() => set('colour', '')} className={`h-8 rounded-full border px-3 text-xs ${!form.colour ? 'ring-2 ring-primary' : ''}`}>None</button>
+              {COLOURS.map(c => (
+                <button key={c} type="button" aria-label={c} onClick={() => set('colour', c)} style={{ backgroundColor: c }}
+                  className={`h-8 w-8 rounded-full ${form.colour === c ? 'ring-2 ring-offset-2 ring-foreground' : ''}`} />
+              ))}
+              <label className="relative h-8 w-8 cursor-pointer overflow-hidden rounded-full border bg-[conic-gradient(red,yellow,lime,cyan,blue,magenta,red)]" title="Custom colour">
+                <input type="color" value={form.colour || '#1e3a8a'} onChange={e => set('colour', e.target.value)} className="absolute inset-0 cursor-pointer opacity-0" />
+              </label>
+            </div></div>
           <label className="flex items-center gap-2 text-sm"><Switch checked={form.published} onCheckedChange={v => set('published', v)} /> Published (visible to everyone)</label>
           <Button type="submit" className="w-full" disabled={save.isPending || isUploading}>{save.isPending && <Loader2 className="h-4 w-4 animate-spin" />} Save</Button>
         </form>

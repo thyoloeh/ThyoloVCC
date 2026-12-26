@@ -143,6 +143,7 @@ export type ChurchContentRecordType = {
   /** "Event Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
   eventDate?: string;
   published?: boolean;
+  colour?: string;
 };
 
 /** What you may write when creating or updating a record in the "Church Content" table. */
@@ -155,6 +156,7 @@ export type ChurchContentRecordInput = {
   imageUrl: string | null;
   eventDate: string | Date | null;
   published: string | boolean | null;
+  colour: string | null;
 };
 
 export interface ZiteAuthUser {

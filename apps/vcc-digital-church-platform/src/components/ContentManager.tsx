@@ -48,7 +48,7 @@ export function ContentManager() {
       {isLoading ? <Skeleton className="h-40" /> : shown.length === 0 ? (
         <p className="rounded-xl border border-dashed border-border p-8 text-center text-muted-foreground">No posts yet. Add the first one.</p>
       ) : shown.map(i => (
-        <div key={i.id} className="flex items-center gap-3 rounded-xl border border-border bg-card p-3">
+        <div key={i.id} className="flex items-center gap-3 rounded-xl border border-border bg-card p-3" style={i.colour ? { borderLeft: `5px solid ${i.colour}` } : undefined}>
           {i.imageUrl ? <img src={i.imageUrl} alt="" className="h-12 w-12 shrink-0 rounded-md object-cover" /> : <div className="h-12 w-12 shrink-0 rounded-md bg-muted" />}
           <div className="min-w-0 flex-1">
             <p className="truncate font-semibold">{i.title}</p>

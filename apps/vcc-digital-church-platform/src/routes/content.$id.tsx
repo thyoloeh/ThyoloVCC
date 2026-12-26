@@ -26,11 +26,11 @@ function ContentPage() {
   return (
     <PageShell>
       <button onClick={() => router.history.back()} className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-primary"><ArrowLeft className="h-4 w-4" /> Back</button>
-      <article className="overflow-hidden rounded-2xl border border-border bg-card shadow-md">
+      <article className="overflow-hidden rounded-2xl border border-border bg-card shadow-md" style={item.colour ? { borderTop: `8px solid ${item.colour}` } : undefined}>
         {item.imageUrl && <img src={item.imageUrl} alt="" className="max-h-96 w-full object-cover" />}
         <div className="p-5 sm:p-8">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{item.section}{item.ministry ? ` · ${item.ministry}` : ''}</p>
-          <h2 className="mt-1 text-3xl font-bold text-primary">{item.title}</h2>
+          <h2 className="mt-1 text-3xl font-bold text-primary" style={item.colour ? { color: item.colour } : undefined}>{item.title}</h2>
           {item.eventDate && <p className="mt-2 flex items-center gap-1 text-sm text-muted-foreground"><CalendarDays className="h-4 w-4" />{item.eventDate}</p>}
           {item.summary && <p className="mt-4 font-serif text-lg italic text-foreground/80">{item.summary}</p>}
           <div className="mt-4 whitespace-pre-wrap leading-relaxed">{item.body}</div>
