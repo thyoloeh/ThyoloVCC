@@ -1,4 +1,14 @@
 {
   "id": "86zvbjczei",
-  "accessMode": "external"
+  "accessMode": "external",
+  "pwaSettings": {
+    "enabled": true,
+    "appIconUrl": "https://images.fillout.com/orgid-965266/flowpublicid-86zvbjczei/pwa/2c25504b62e53268/source-850bc15f53b48cd24f8a0d950e8bacb4.jpg",
+    "icons": {
+      "icon192Url": "https://images.fillout.com/orgid-965266/flowpublicid-86zvbjczei/pwa/2c25504b62e53268/icon-192.png",
+      "icon512Url": "https://images.fillout.com/orgid-965266/flowpublicid-86zvbjczei/pwa/2c25504b62e53268/icon-512.png",
+      "appleTouchIconUrl": "https://images.fillout.com/orgid-965266/flowpublicid-86zvbjczei/pwa/2c25504b62e53268/apple-touch-icon.png",
+      "favicon32Url": "https://images.fillout.com/orgid-965266/flowpublicid-86zvbjczei/pwa/2c25504b62e53268/favicon-32.png"
+    }
+  }
 }
