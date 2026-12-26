@@ -17,4 +17,4 @@ export const LOGO_URL =
   'https://images.fillout.com/orgid-965266/flowpublicid-default/widgetid-default/gUdgodo84H4zCNW7x6zSE1/pasted-image-1798273884256-euv1zvo8.png';
 
 export const ABOUT_TEXT =
-  'Thyolo VCC is a branch of Living Waters Church International with the vision of spearheading revival in Thyolo District and beyond. The church is located behind the main market at Thyolo Boma. Come and visit us.';
+  'Thyolo VCC is a branch of Living Waters Church International with the vision of spearheading revival in Thyolo District and beyond.';

@@ -22,7 +22,7 @@ export function PostCard({ item, large }: { item: ContentItem; large?: boolean }
       </div>
       <div className="flex flex-1 flex-col p-4">
         {item.eventDate && <p className="mb-1 flex items-center gap-1 text-xs font-medium text-muted-foreground"><CalendarDays className="h-3.5 w-3.5" />{fmt(item.eventDate)}</p>}
-        <p className="line-clamp-3 text-sm text-foreground/75">{item.summary || item.body}</p>
+        <p className="line-clamp-3 text-sm text-foreground/75">{item.body || item.summary}</p>
         <span className="mt-auto pt-3 text-sm font-semibold text-primary">Read more →</span>
       </div>
     </Link>

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as RegistrationRouteImport } from './routes/registration'
+import { Route as VisitRouteImport } from './routes/visit'
 import { Route as ContentIdRouteImport } from './routes/content.$id'
 import { Route as SectionSlugRouteImport } from './routes/section.$slug'
 
@@ -30,6 +31,11 @@ const RegistrationRoute = RegistrationRouteImport.update({
   path: '/registration',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VisitRoute = VisitRouteImport.update({
+  id: '/visit',
+  path: '/visit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContentIdRoute = ContentIdRouteImport.update({
   id: '/content/$id',
   path: '/content/$id',
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/registration': typeof RegistrationRoute
+  '/visit': typeof VisitRoute
   '/content/$id': typeof ContentIdRoute
   '/section/$slug': typeof SectionSlugRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/registration': typeof RegistrationRoute
+  '/visit': typeof VisitRoute
   '/content/$id': typeof ContentIdRoute
   '/section/$slug': typeof SectionSlugRoute
 }
@@ -60,20 +68,33 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/registration': typeof RegistrationRoute
+  '/visit': typeof VisitRoute
   '/content/$id': typeof ContentIdRoute
   '/section/$slug': typeof SectionSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/admin' | '/registration' | '/content/$id' | '/section/$slug'
+    | '/'
+    | '/admin'
+    | '/registration'
+    | '/visit'
+    | '/content/$id'
+    | '/section/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/registration' | '/content/$id' | '/section/$slug'
+  to:
+    | '/'
+    | '/admin'
+    | '/registration'
+    | '/visit'
+    | '/content/$id'
+    | '/section/$slug'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/registration'
+    | '/visit'
     | '/content/$id'
     | '/section/$slug'
   fileRoutesById: FileRoutesById
@@ -82,6 +103,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   RegistrationRoute: typeof RegistrationRoute
+  VisitRoute: typeof VisitRoute
   ContentIdRoute: typeof ContentIdRoute
   SectionSlugRoute: typeof SectionSlugRoute
 }
@@ -109,6 +131,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegistrationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/visit': {
+      id: '/visit'
+      path: '/visit'
+      fullPath: '/visit'
+      preLoaderRoute: typeof VisitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/content/$id': {
       id: '/content/$id'
       path: '/content/$id'
@@ -130,6 +159,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   RegistrationRoute: RegistrationRoute,
+  VisitRoute: VisitRoute,
   ContentIdRoute: ContentIdRoute,
   SectionSlugRoute: SectionSlugRoute,
 }

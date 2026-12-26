@@ -6,9 +6,16 @@ import { requireAdmin } from './auth.server';
 export type ContentItem = {
   id: string; title: string; section: string; ministry: string; summary: string;
   body: string; imageUrl: string; eventDate: string; published: boolean; colour: string;
-};
+} & Record<WordPart, string>;
 
-const FIELDS = ['title', 'section', 'ministry', 'summary', 'body', 'imageUrl', 'eventDate', 'published', 'colour'] as const;
+export const WORD_PARTS = [
+  ['mainScripture', 'Main Scripture'], ['supportingScripture', 'Supporting Scripture'], ['introduction', 'Introduction'],
+  ['wordExplanation', 'Word Explanation'], ['keyLessonsAndApplication', 'Key Lessons and Application'],
+  ['declarationAndPrayer', 'Declaration and Prayer'], ['furtherReading', 'Further Reading'],
+] as const;
+export type WordPart = (typeof WORD_PARTS)[number][0];
+
+const FIELDS = ['title', 'section', 'ministry', 'summary', 'body', 'imageUrl', 'eventDate', 'published', 'colour', ...WORD_PARTS.map(p => p[0])] as const;
 type Row = { id: string } & Partial<Record<(typeof FIELDS)[number], unknown>>;
 const toItem = (r: Row): ContentItem => ({
   id: r.id,
@@ -21,6 +28,7 @@ const toItem = (r: Row): ContentItem => ({
   eventDate: String(r.eventDate ?? ''),
   published: Boolean(r.published),
   colour: String(r.colour ?? ''),
+  ...(Object.fromEntries(WORD_PARTS.map(([k]) => [k, String(r[k] ?? '')])) as Record<WordPart, string>),
 });
 
 export const listSectionContent = publicFn({ method: 'GET', description: 'Published content for one church section' })
@@ -48,8 +56,9 @@ export const listAllContent = publicFn({ method: 'POST', description: 'All conte
   });
 
 const contentInput = z.object({
-  title: z.string().min(1), section: z.string().min(1), ministry: z.string(), summary: z.string(),
+  title: z.string().min(1), section: z.string().min(1), ministry: z.string(),
   body: z.string(), imageUrl: z.string(), eventDate: z.string(), published: z.boolean(), colour: z.string(),
+  ...(Object.fromEntries(WORD_PARTS.map(([k]) => [k, z.string()])) as Record<WordPart, z.ZodString>),
 });
 
 export const saveContent = publicFn({ method: 'POST', description: 'Creates or updates a content item (admins)' })
@@ -57,8 +66,11 @@ export const saveContent = publicFn({ method: 'POST', description: 'Creates or u
   .handler(async ({ data }) => {
     await requireAdmin(data.token);
     const { ministry, eventDate, imageUrl, ...rest } = data.item;
+    const isWord = data.item.section === 'Word & Worship';
     const record = {
       ...rest,
+      // Word & Worship posts show their parts in order, without the part headings, as the public text.
+      body: isWord ? WORD_PARTS.map(([k]) => data.item[k].trim()).filter(Boolean).join('\n\n') : rest.body,
       ministry: data.item.section === 'Ministries' && ministry ? ministry : undefined,
       eventDate: eventDate || undefined,
       imageUrl: imageUrl || undefined,

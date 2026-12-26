@@ -154,6 +154,13 @@ export type ChurchContentRecordType = {
   comments?: string | string[];
   /** Links to reactions ("Reactions"). "Reactions" */
   reactions?: string | string[];
+  mainScripture?: string;
+  supportingScripture?: string;
+  introduction?: string;
+  wordExplanation?: string;
+  keyLessonsAndApplication?: string;
+  declarationAndPrayer?: string;
+  furtherReading?: string;
 };
 
 /** What you may write when creating or updating a record in the "Church Content" table. */
@@ -169,6 +176,13 @@ export type ChurchContentRecordInput = {
   colour: string | null;
   comments: string | string[] | null;
   reactions: string | string[] | null;
+  mainScripture: string | null;
+  supportingScripture: string | null;
+  introduction: string | null;
+  wordExplanation: string | null;
+  keyLessonsAndApplication: string | null;
+  declarationAndPrayer: string | null;
+  furtherReading: string | null;
 };
 
 /** A record in the "Members" table, as it is read back. */

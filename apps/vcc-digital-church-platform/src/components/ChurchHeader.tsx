@@ -16,6 +16,7 @@ const PRIMARY: NavItem[] = [
 const MORE: NavItem[] = [
   { label: 'Projects', to: '/section/$slug', slug: 'projects' },
   { label: 'Welfare', to: '/section/$slug', slug: 'welfare' },
+  { label: 'Visit us', to: '/visit' },
   { label: 'Member Registration', to: '/registration' },
   { label: 'Administration', to: '/admin' },
 ];
@@ -60,7 +61,7 @@ export function ChurchHeader() {
         <Link to="/" className="flex min-w-0 items-center gap-2.5">
           <img src={LOGO} alt="Living Waters Church International logo" className="h-9 w-9 shrink-0 rounded-full bg-white object-contain" />
           <div className="min-w-0 leading-tight">
-            <p className="truncate text-sm font-bold text-primary">Thyolo VCC</p>
+            <p className="truncate text-sm font-bold text-primary">Thyolo Living Waters Church</p>
             <p className="truncate font-serif text-[11px] italic text-muted-foreground">Faith • Worship • Fellowship</p>
           </div>
         </Link>
@@ -90,9 +91,9 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:grid-cols-3">
         <div className="flex items-start gap-3">
           <img src={LOGO} alt="" className="h-12 w-12 rounded-full bg-white object-contain" />
-          <div><p className="font-bold">Thyolo Victory Christian Centre</p><p className="text-sm text-primary-foreground/70">A branch of Living Waters Church International</p></div>
+          <div><p className="font-bold">Thyolo Living Waters Church</p><p className="text-sm text-primary-foreground/70">A branch of Living Waters Church International</p></div>
         </div>
-        <div className="text-sm text-primary-foreground/80"><p className="mb-1 font-semibold text-primary-foreground">Visit us</p>Behind the main market, Thyolo Boma, Malawi</div>
+        <div className="text-sm text-primary-foreground/80"><p className="mb-1 font-semibold text-primary-foreground">Visit us</p>We are behind Thyolo Boma main market, on the West side, you are most welcome.<br /><Link to="/visit" className="mt-1 inline-block font-semibold text-accent hover:underline">W4JR+77R, Thyolo · Map →</Link></div>
         <p className="font-serif text-lg italic text-accent sm:text-right">Together in Christ,<br />Transforming Lives</p>
       </div>
     </footer>

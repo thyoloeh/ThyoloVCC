@@ -12,11 +12,12 @@ import { Label } from '@project/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import { Switch } from '@project/components/ui/switch';
 import { Textarea } from '@project/components/ui/textarea';
-import { saveContent, type ContentItem } from '../lib/content.functions';
+import { saveContent, WORD_PARTS, type ContentItem, type WordPart } from '../lib/content.functions';
 import { MINISTRIES, SECTIONS } from '../lib/sections';
 import { getToken } from '../lib/session';
 
-const empty = { title: '', section: 'Events & Updates', ministry: '', summary: '', body: '', imageUrl: '', eventDate: '', published: true, colour: '' };
+const blankParts = Object.fromEntries(WORD_PARTS.map(([k]) => [k, ''])) as Record<WordPart, string>;
+const empty = { ...blankParts, title: '', section: 'Events & Updates', ministry: '', body: '', imageUrl: '', eventDate: '', published: true, colour: '' };
 const COLOURS = ['#1e3a8a', '#2563eb', '#0891b2', '#16a34a', '#ca8a04', '#ea580c', '#dc2626', '#db2777', '#7c3aed', '#475569'];
 
 export function ContentDialog({ item, open, onOpenChange }: { item: ContentItem | null; open: boolean; onOpenChange: (o: boolean) => void }) {
@@ -27,7 +28,8 @@ export function ContentDialog({ item, open, onOpenChange }: { item: ContentItem 
   const set = <K extends keyof typeof empty>(k: K, v: (typeof empty)[K]) => setForm(f => ({ ...f, [k]: v }));
   const save = useMutation({
     mutationFn: () => saveContent({ data: { token: getToken(), id: item?.id, item: {
-      title: form.title, section: form.section, ministry: form.ministry, summary: form.summary,
+      ...(Object.fromEntries(WORD_PARTS.map(([k]) => [k, form[k]])) as Record<WordPart, string>),
+      title: form.title, section: form.section, ministry: form.ministry,
       body: form.body, imageUrl: form.imageUrl, eventDate: form.eventDate, published: form.published, colour: form.colour } } }),
     onSuccess: async () => { await qc.invalidateQueries({ queryKey: ['churchContent'] }); toast.success('Saved'); onOpenChange(false); },
     onError: e => toast.error(e.message),
@@ -53,8 +55,17 @@ export function ContentDialog({ item, open, onOpenChange }: { item: ContentItem 
           <div className="space-y-1"><Label>Date (optional)</Label>
             <DatePicker value={form.eventDate ? parse(form.eventDate, 'yyyy-MM-dd', new Date()) : undefined}
               onChange={d => set('eventDate', d ? format(d, 'yyyy-MM-dd') : '')} /></div>
-          <div className="space-y-1"><Label>Summary</Label><Textarea rows={2} value={form.summary} onChange={e => set('summary', e.target.value)} /></div>
-          <div className="space-y-1"><Label>Full text</Label><Textarea rows={6} value={form.body} onChange={e => set('body', e.target.value)} /></div>
+          {form.section === 'Word & Worship' ? (
+            <div className="space-y-3 rounded-lg border border-border bg-muted/40 p-3">
+              <p className="text-xs text-muted-foreground">These headings are only for you. Readers see the text in this order, without the headings.</p>
+              {WORD_PARTS.map(([k, label], i) => (
+                <div key={k} className="space-y-1"><Label>{i + 1}. {label}</Label>
+                  <Textarea rows={k === 'wordExplanation' || k === 'keyLessonsAndApplication' ? 5 : 3} value={form[k]} onChange={e => set(k, e.target.value)} /></div>
+              ))}
+            </div>
+          ) : (
+            <div className="space-y-1"><Label>Full text</Label><Textarea rows={6} value={form.body} onChange={e => set('body', e.target.value)} /></div>
+          )}
           <div className="space-y-1"><Label>Image</Label>
             {form.imageUrl && <img src={form.imageUrl} alt="" className="h-32 w-full rounded-md object-cover" />}
             <label className="flex cursor-pointer items-center gap-2 rounded-md border border-dashed border-border p-3 text-sm text-muted-foreground">

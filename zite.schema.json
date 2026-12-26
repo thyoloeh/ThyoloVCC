@@ -309,6 +309,69 @@
               "inverseFieldId": "f42PpHgEgSz"
             }
           }
+        },
+        {
+          "id": "fvdvg2c6MXH",
+          "sdkName": "mainScripture",
+          "definition": {
+            "name": "Main Scripture",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fdKyVmUs7WD",
+          "sdkName": "supportingScripture",
+          "definition": {
+            "name": "Supporting Scripture",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1GV4tdUv8g",
+          "sdkName": "introduction",
+          "definition": {
+            "name": "Introduction",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fd3kMuQj1pY",
+          "sdkName": "wordExplanation",
+          "definition": {
+            "name": "Word Explanation",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftor1NVDnQr",
+          "sdkName": "keyLessonsAndApplication",
+          "definition": {
+            "name": "Key Lessons and Application",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fhLf1wVC7iu",
+          "sdkName": "declarationAndPrayer",
+          "definition": {
+            "name": "Declaration and Prayer",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4AF1ELYV5C",
+          "sdkName": "furtherReading",
+          "definition": {
+            "name": "Further Reading",
+            "type": "long_text",
+            "template": {}
+          }
         }
       ]
     },

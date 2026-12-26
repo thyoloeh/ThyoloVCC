@@ -31,7 +31,7 @@ function Hero() {
         <p className="mt-4 max-w-xl text-primary-foreground/80">Spearheading revival in Thyolo District and beyond. Together in Christ, transforming lives.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/section/$slug" params={{ slug: 'events' }} className="flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground shadow-lg transition hover:brightness-105">Upcoming events <ArrowRight className="h-4 w-4" /></Link>
-          <Link to="/section/$slug" params={{ slug: 'about' }} className="flex items-center gap-2 rounded-full px-6 py-3 font-semibold ring-1 ring-white/40 transition hover:bg-white/10"><MapPin className="h-4 w-4" /> Visit us</Link>
+          <Link to="/visit" className="flex items-center gap-2 rounded-full px-6 py-3 font-semibold ring-1 ring-white/40 transition hover:bg-white/10"><MapPin className="h-4 w-4" /> Visit us</Link>
         </div>
       </motion.div>
     </section>

@@ -33,7 +33,6 @@ function ContentPage() {
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{item.section}{item.ministry ? ` · ${item.ministry}` : ''}</p>
           <h2 className="mt-1 text-3xl font-bold text-primary" style={item.colour ? { color: item.colour } : undefined}>{item.title}</h2>
           {item.eventDate && <p className="mt-2 flex items-center gap-1 text-sm text-muted-foreground"><CalendarDays className="h-4 w-4" />{item.eventDate}</p>}
-          {item.summary && <p className="mt-4 font-serif text-lg italic text-foreground/80">{item.summary}</p>}
           <div className="mt-4 whitespace-pre-wrap leading-relaxed">{item.body}</div>
         </div>
       </article>
