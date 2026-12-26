@@ -1,3 +1,279 @@
 {
-  "tables": []
+  "tables": [
+    {
+      "id": "tv1rKT8DfAb",
+      "sdkName": "administrators",
+      "name": "Administrators",
+      "primaryFieldId": "femKENF8V3Y",
+      "fields": [
+        {
+          "id": "femKENF8V3Y",
+          "sdkName": "name",
+          "definition": {
+            "name": "Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "feYihoy5iWb",
+          "sdkName": "phone",
+          "definition": {
+            "name": "Phone",
+            "type": "phone_number",
+            "template": {}
+          }
+        },
+        {
+          "id": "fuf75qyK5eK",
+          "sdkName": "passwordHash",
+          "definition": {
+            "name": "Password Hash",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f3anc6yGk1q",
+          "sdkName": "role",
+          "definition": {
+            "name": "Role",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "tSuj",
+                  "label": "Super Admin",
+                  "color": "purple"
+                },
+                {
+                  "value": "vrex",
+                  "label": "Admin",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f5vmaeUfhTo",
+          "sdkName": "active",
+          "definition": {
+            "name": "Active",
+            "type": "checkbox",
+            "template": {
+              "defaultValue": true
+            }
+          }
+        },
+        {
+          "id": "fvFtyWJh192",
+          "sdkName": "adminSessions",
+          "definition": {
+            "name": "Admin Sessions",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tc12gGppfwJ",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "f13bXf43EHa"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tc12gGppfwJ",
+      "sdkName": "adminSessions",
+      "name": "Admin Sessions",
+      "primaryFieldId": "f5rscGdw3HQ",
+      "fields": [
+        {
+          "id": "f5rscGdw3HQ",
+          "sdkName": "token",
+          "definition": {
+            "name": "Token",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f13bXf43EHa",
+          "sdkName": "administrator",
+          "definition": {
+            "name": "Administrator",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tv1rKT8DfAb",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "fvFtyWJh192"
+            }
+          }
+        },
+        {
+          "id": "fjGTE6u5P2Y",
+          "sdkName": "expiresAt",
+          "definition": {
+            "name": "Expires At",
+            "type": "datetime",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t2tpfEY2QaL",
+      "sdkName": "churchContent",
+      "name": "Church Content",
+      "primaryFieldId": "fnhvA4UvZDF",
+      "fields": [
+        {
+          "id": "fnhvA4UvZDF",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "faXVr4AdhoL",
+          "sdkName": "section",
+          "definition": {
+            "name": "Section",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "5SGr",
+                  "label": "Home",
+                  "color": "purple"
+                },
+                {
+                  "value": "5b76",
+                  "label": "About",
+                  "color": "orange"
+                },
+                {
+                  "value": "wM7H",
+                  "label": "Ministries",
+                  "color": "blue"
+                },
+                {
+                  "value": "qZrj",
+                  "label": "Word & Worship",
+                  "color": "gray"
+                },
+                {
+                  "value": "sTWQ",
+                  "label": "Events & Updates",
+                  "color": "red"
+                },
+                {
+                  "value": "4YPx",
+                  "label": "Projects",
+                  "color": "yellow"
+                },
+                {
+                  "value": "gFRu",
+                  "label": "Welfare",
+                  "color": "green"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f4YKMq8hb4F",
+          "sdkName": "ministry",
+          "definition": {
+            "name": "Ministry",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "52wY",
+                  "label": "Mighty Men",
+                  "color": "purple"
+                },
+                {
+                  "value": "8cBW",
+                  "label": "Sarah Women",
+                  "color": "orange"
+                },
+                {
+                  "value": "byRC",
+                  "label": "VCC Youth",
+                  "color": "blue"
+                },
+                {
+                  "value": "w3sB",
+                  "label": "Sunday School",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f4wAjv31sLx",
+          "sdkName": "summary",
+          "definition": {
+            "name": "Summary",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftB9ergp75t",
+          "sdkName": "body",
+          "definition": {
+            "name": "Body",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "frbfprQZpvg",
+          "sdkName": "imageUrl",
+          "definition": {
+            "name": "Image URL",
+            "type": "url",
+            "template": {}
+          }
+        },
+        {
+          "id": "frpEZmsLV4g",
+          "sdkName": "eventDate",
+          "definition": {
+            "name": "Event Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "f74SDNapKrL",
+          "sdkName": "published",
+          "definition": {
+            "name": "Published",
+            "type": "checkbox",
+            "template": {
+              "defaultValue": true
+            }
+          }
+        }
+      ]
+    }
+  ]
 }

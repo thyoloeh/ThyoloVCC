@@ -1,0 +1,74 @@
+import { z } from 'zod';
+import { publicFn } from 'zitejs/start';
+import { zite } from 'zitejs/db';
+import { requireAdmin } from './auth.server';
+
+export type ContentItem = {
+  id: string; title: string; section: string; ministry: string; summary: string;
+  body: string; imageUrl: string; eventDate: string; published: boolean;
+};
+
+const FIELDS = ['title', 'section', 'ministry', 'summary', 'body', 'imageUrl', 'eventDate', 'published'] as const;
+type Row = { id: string } & Partial<Record<(typeof FIELDS)[number], unknown>>;
+const toItem = (r: Row): ContentItem => ({
+  id: r.id,
+  title: String(r.title ?? ''),
+  section: String(r.section ?? ''),
+  ministry: String(r.ministry ?? ''),
+  summary: String(r.summary ?? ''),
+  body: String(r.body ?? ''),
+  imageUrl: String(r.imageUrl ?? ''),
+  eventDate: String(r.eventDate ?? ''),
+  published: Boolean(r.published),
+});
+
+export const listSectionContent = publicFn({ method: 'GET', description: 'Published content for one church section' })
+  .validator(z.object({ section: z.string() }))
+  .handler(async ({ data }) => {
+    const { records } = await zite.churchContent.findAll({
+      filters: { section: data.section, published: true }, fields: [...FIELDS], limit: 200,
+    });
+    return records.map(toItem).sort((a, b) => (b.eventDate || '').localeCompare(a.eventDate || ''));
+  });
+
+export const getContent = publicFn({ method: 'GET', description: 'One published content item' })
+  .validator(z.object({ id: z.string() }))
+  .handler(async ({ data }) => {
+    const r = await zite.churchContent.findOne({ id: data.id, fields: [...FIELDS] }).catch(() => null);
+    return r && r.published ? toItem(r) : null;
+  });
+
+export const listAllContent = publicFn({ method: 'POST', description: 'All content including drafts (admins)' })
+  .validator(z.object({ token: z.string() }))
+  .handler(async ({ data }) => {
+    await requireAdmin(data.token);
+    const { records } = await zite.churchContent.findAll({ fields: [...FIELDS], limit: 1000 });
+    return records.map(toItem);
+  });
+
+const contentInput = z.object({
+  title: z.string().min(1), section: z.string().min(1), ministry: z.string(), summary: z.string(),
+  body: z.string(), imageUrl: z.string(), eventDate: z.string(), published: z.boolean(),
+});
+
+export const saveContent = publicFn({ method: 'POST', description: 'Creates or updates a content item (admins)' })
+  .validator(z.object({ token: z.string(), id: z.string().optional(), item: contentInput }))
+  .handler(async ({ data }) => {
+    await requireAdmin(data.token);
+    const { ministry, eventDate, imageUrl, ...rest } = data.item;
+    const record = {
+      ...rest,
+      ministry: data.item.section === 'Ministries' && ministry ? ministry : undefined,
+      eventDate: eventDate || undefined,
+      imageUrl: imageUrl || undefined,
+    };
+    if (data.id) await zite.churchContent.update({ id: data.id, record });
+    else await zite.churchContent.create({ record });
+  });
+
+export const deleteContent = publicFn({ method: 'POST', description: 'Deletes a content item (admins)' })
+  .validator(z.object({ token: z.string(), id: z.string() }))
+  .handler(async ({ data }) => {
+    await requireAdmin(data.token);
+    await zite.churchContent.delete({ id: data.id });
+  });
