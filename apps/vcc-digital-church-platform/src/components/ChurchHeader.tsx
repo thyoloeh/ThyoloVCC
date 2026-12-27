@@ -87,15 +87,8 @@ export function ChurchHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-10 bg-primary sm:mt-16 text-primary-foreground">
-      <div className="mx-auto grid max-w-6xl gap-5 px-4 py-8 sm:py-10 sm:grid-cols-3">
-        <div className="flex items-start gap-3">
-          <img src={LOGO} alt="" className="h-12 w-12 rounded-full bg-white object-contain" />
-          <div><p className="font-bold">Thyolo Living Waters Church</p><p className="text-sm text-primary-foreground/70">A branch of Living Waters Church International</p></div>
-        </div>
-        <div className="text-sm text-primary-foreground/80"><p className="mb-1 font-semibold text-primary-foreground">Visit us</p>We are behind Thyolo Boma main market, on the West side, you are most welcome.<br /><Link to="/visit" className="mt-1 inline-block font-semibold text-accent hover:underline">W4JR+77R, Thyolo · Map →</Link></div>
-        <p className="font-serif text-lg italic text-accent sm:text-right">Together in Christ,<br />Transforming Lives</p>
-      </div>
+    <footer className="mt-10 bg-primary py-3 text-center text-sm font-medium text-primary-foreground sm:mt-16">
+      Thyolo VCC@2026
     </footer>
   );
 }

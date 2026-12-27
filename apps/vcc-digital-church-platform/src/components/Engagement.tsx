@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link } from '@tanstack/react-router';
+import { useState } from 'react';
+import { MemberAuthDialog } from './MemberAuthDialog';
 import { Loader2, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { Composer, CommentItem } from './CommentThread';
@@ -12,6 +13,7 @@ type Reaction = (typeof REACTIONS)[number];
 export function Engagement({ contentId }: { contentId: string }) {
   const qc = useQueryClient();
   const token = getMemberToken();
+  const [mode, setMode] = useState<'signup' | 'signin' | null>(null);
   const { data, isLoading } = useQuery({ queryKey: ['comments', contentId, token], queryFn: () => getEngagement({ data: { contentId, token } }) });
   const refresh = () => qc.invalidateQueries({ queryKey: ['comments', contentId] });
   const me = data?.me;
@@ -55,8 +57,11 @@ export function Engagement({ contentId }: { contentId: string }) {
 
       {me ? <Composer placeholder={`Write a comment as ${me.name}…`} pending={comment.isPending} onSend={text => comment.mutateAsync({ text })} />
         : <p className="rounded-xl bg-muted p-3 text-center text-sm text-muted-foreground">
-            Only registered members can comment and react. <Link to="/" className="font-semibold text-primary underline">Register or sign in on the home page</Link>.
+            Only registered members can comment and react.{' '}
+            <button onClick={() => setMode('signup')} className="font-semibold text-primary underline">Register</button> or{' '}
+            <button onClick={() => setMode('signin')} className="font-semibold text-primary underline">sign in</button>.
           </p>}
+      {mode && <MemberAuthDialog key={mode} initialMode={mode} open onOpenChange={o => !o && setMode(null)} onDone={() => { setMode(null); window.location.reload(); }} />}
     </section>
   );
 }

@@ -637,6 +637,16 @@
                   "value": "5w2B",
                   "label": "🙏",
                   "color": "red"
+                },
+                {
+                  "value": "sa1h",
+                  "label": "👍",
+                  "color": "yellow"
+                },
+                {
+                  "value": "eu4f",
+                  "label": "😊",
+                  "color": "green"
                 }
               ],
               "disableColors": false
