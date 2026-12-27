@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { format, parse } from 'date-fns';
-import { ImagePlus, Loader2 } from 'lucide-react';
+import { ImagePlus, Loader2, Video, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { useUpload } from 'zitejs/upload';
 import { Button } from '@project/components/ui/button';
@@ -17,7 +17,7 @@ import { MINISTRIES, SECTIONS } from '../lib/sections';
 import { getToken } from '../lib/session';
 
 const blankParts = Object.fromEntries(WORD_PARTS.map(([k]) => [k, ''])) as Record<WordPart, string>;
-const empty = { ...blankParts, title: '', section: 'Events & Updates', ministry: '', body: '', imageUrl: '', eventDate: '', published: true, colour: '' };
+const empty = { ...blankParts, title: '', section: 'Events & Updates', ministry: '', body: '', images: [] as string[], videos: [] as string[], eventDate: '', published: true, colour: '' };
 const COLOURS = ['#1e3a8a', '#2563eb', '#0891b2', '#16a34a', '#ca8a04', '#ea580c', '#dc2626', '#db2777', '#7c3aed', '#475569'];
 
 export function ContentDialog({ item, open, onOpenChange }: { item: ContentItem | null; open: boolean; onOpenChange: (o: boolean) => void }) {
@@ -30,14 +30,22 @@ export function ContentDialog({ item, open, onOpenChange }: { item: ContentItem 
     mutationFn: () => saveContent({ data: { token: getToken(), id: item?.id, item: {
       ...(Object.fromEntries(WORD_PARTS.map(([k]) => [k, form[k]])) as Record<WordPart, string>),
       title: form.title, section: form.section, ministry: form.ministry,
-      body: form.body, imageUrl: form.imageUrl, eventDate: form.eventDate, published: form.published, colour: form.colour } } }),
+      body: form.body, images: form.images, videos: form.videos, eventDate: form.eventDate, published: form.published, colour: form.colour } } }),
     onSuccess: async () => { await qc.invalidateQueries({ queryKey: ['churchContent'] }); toast.success('Saved'); onOpenChange(false); },
     onError: e => toast.error(e.message),
   });
-  const onFile = async (f?: File) => {
-    if (!f) return;
-    try { set('imageUrl', (await upload(f)).url); } catch { toast.error('Image upload failed'); }
+  const onFiles = async (kind: 'images' | 'videos', files: FileList | null) => {
+    const max = kind === 'images' ? 4 : 2, mb = kind === 'images' ? 5 : 100;
+    const list = Array.from(files ?? []);
+    const room = max - form[kind].length;
+    if (list.length > room) toast.error(`You can add up to ${max} ${kind}`);
+    for (const f of list.slice(0, Math.max(room, 0))) {
+      if (f.size > mb * 1024 * 1024) { toast.error(`${f.name} is over ${mb} MB`); continue; }
+      try { const { url } = await upload(f); setForm(p => ({ ...p, [kind]: [...p[kind], url].slice(0, max) })); }
+      catch { toast.error(`${f.name} failed to upload`); }
+    }
   };
+  const removeMedia = (kind: 'images' | 'videos', url: string) => setForm(p => ({ ...p, [kind]: p[kind].filter(u => u !== url) }));
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto">
@@ -66,12 +74,22 @@ export function ContentDialog({ item, open, onOpenChange }: { item: ContentItem 
           ) : (
             <div className="space-y-1"><Label>Full text</Label><Textarea rows={6} value={form.body} onChange={e => set('body', e.target.value)} /></div>
           )}
-          <div className="space-y-1"><Label>Image</Label>
-            {form.imageUrl && <img src={form.imageUrl} alt="" className="h-32 w-full rounded-md object-cover" />}
-            <label className="flex cursor-pointer items-center gap-2 rounded-md border border-dashed border-border p-3 text-sm text-muted-foreground">
-              {isUploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />} {form.imageUrl ? 'Replace image' : 'Upload image'}
-              <input type="file" accept="image/*" className="hidden" onChange={e => onFile(e.target.files?.[0])} />
-            </label></div>
+          <div className="space-y-1"><Label>Images (up to 4, 5 MB each)</Label>
+            <div className="grid grid-cols-4 gap-2">{form.images.map(u => (
+              <div key={u} className="relative"><img src={u} alt="" className="h-20 w-full rounded-md object-cover" />
+                <button type="button" onClick={() => removeMedia('images', u)} className="absolute right-1 top-1 rounded-full bg-black/60 p-0.5 text-white"><X className="h-3 w-3" /></button></div>))}</div>
+            {form.images.length < 4 && <label className="flex cursor-pointer items-center gap-2 rounded-md border border-dashed border-border p-3 text-sm text-muted-foreground">
+              {isUploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />} Add images
+              <input type="file" accept="image/*" multiple className="hidden" onChange={e => { onFiles('images', e.target.files); e.target.value = ''; }} />
+            </label>}</div>
+          <div className="space-y-1"><Label>Videos (up to 2, 100 MB each)</Label>
+            {form.videos.map(u => (
+              <div key={u} className="relative"><video src={u} controls className="max-h-40 w-full rounded-md bg-black" />
+                <button type="button" onClick={() => removeMedia('videos', u)} className="absolute right-1 top-1 rounded-full bg-black/60 p-0.5 text-white"><X className="h-3 w-3" /></button></div>))}
+            {form.videos.length < 2 && <label className="flex cursor-pointer items-center gap-2 rounded-md border border-dashed border-border p-3 text-sm text-muted-foreground">
+              {isUploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Video className="h-4 w-4" />} Add videos
+              <input type="file" accept="video/*" multiple className="hidden" onChange={e => { onFiles('videos', e.target.files); e.target.value = ''; }} />
+            </label>}</div>
           <div className="space-y-1"><Label>Colour</Label>
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" onClick={() => set('colour', '')} className={`h-8 rounded-full border px-3 text-xs ${!form.colour ? 'ring-2 ring-primary' : ''}`}>None</button>

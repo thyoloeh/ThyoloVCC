@@ -6,6 +6,7 @@ import { requireAdmin } from './auth.server';
 export type ContentItem = {
   id: string; title: string; section: string; ministry: string; summary: string;
   body: string; imageUrl: string; eventDate: string; published: boolean; colour: string;
+  images: string[]; videos: string[];
 } & Record<WordPart, string>;
 
 export const WORD_PARTS = [
@@ -15,9 +16,14 @@ export const WORD_PARTS = [
 ] as const;
 export type WordPart = (typeof WORD_PARTS)[number][0];
 
-const FIELDS = ['title', 'section', 'ministry', 'summary', 'body', 'imageUrl', 'eventDate', 'published', 'colour', ...WORD_PARTS.map(p => p[0])] as const;
+const FIELDS = ['title', 'section', 'ministry', 'summary', 'body', 'imageUrl', 'eventDate', 'published', 'colour', 'media', ...WORD_PARTS.map(p => p[0])] as const;
 type Row = { id: string } & Partial<Record<(typeof FIELDS)[number], unknown>>;
+const parseMedia = (raw: unknown, imageUrl: string) => {
+  try { const m = JSON.parse(String(raw || '{}')); return { images: Array.isArray(m.images) && m.images.length ? m.images : imageUrl ? [imageUrl] : [], videos: Array.isArray(m.videos) ? m.videos : [] }; }
+  catch { return { images: imageUrl ? [imageUrl] : [], videos: [] }; }
+};
 const toItem = (r: Row): ContentItem => ({
+  ...parseMedia(r.media, String(r.imageUrl ?? '')),
   id: r.id,
   title: String(r.title ?? ''),
   section: String(r.section ?? ''),
@@ -57,7 +63,7 @@ export const listAllContent = publicFn({ method: 'POST', description: 'All conte
 
 const contentInput = z.object({
   title: z.string().min(1), section: z.string().min(1), ministry: z.string(),
-  body: z.string(), imageUrl: z.string(), eventDate: z.string(), published: z.boolean(), colour: z.string(),
+  body: z.string(), images: z.array(z.string()).max(4), videos: z.array(z.string()).max(2), eventDate: z.string(), published: z.boolean(), colour: z.string(),
   ...(Object.fromEntries(WORD_PARTS.map(([k]) => [k, z.string()])) as Record<WordPart, z.ZodString>),
 });
 
@@ -65,7 +71,7 @@ export const saveContent = publicFn({ method: 'POST', description: 'Creates or u
   .validator(z.object({ token: z.string(), id: z.string().optional(), item: contentInput }))
   .handler(async ({ data }) => {
     await requireAdmin(data.token);
-    const { ministry, eventDate, imageUrl, ...rest } = data.item;
+    const { ministry, eventDate, images, videos, ...rest } = data.item;
     const isWord = data.item.section === 'Word & Worship';
     const record = {
       ...rest,
@@ -73,7 +79,8 @@ export const saveContent = publicFn({ method: 'POST', description: 'Creates or u
       body: isWord ? WORD_PARTS.map(([k]) => data.item[k].trim()).filter(Boolean).join('\n\n') : rest.body,
       ministry: data.item.section === 'Ministries' && ministry ? ministry : undefined,
       eventDate: eventDate || undefined,
-      imageUrl: imageUrl || undefined,
+      imageUrl: images[0] || '',
+      media: JSON.stringify({ images, videos }),
     };
     if (data.id) await zite.churchContent.update({ id: data.id, record });
     else await zite.churchContent.create({ record });

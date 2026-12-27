@@ -161,6 +161,7 @@ export type ChurchContentRecordType = {
   keyLessonsAndApplication?: string;
   declarationAndPrayer?: string;
   furtherReading?: string;
+  media?: string;
 };
 
 /** What you may write when creating or updating a record in the "Church Content" table. */
@@ -183,6 +184,7 @@ export type ChurchContentRecordInput = {
   keyLessonsAndApplication: string | null;
   declarationAndPrayer: string | null;
   furtherReading: string | null;
+  media: string | null;
 };
 
 /** A record in the "Members" table, as it is read back. */

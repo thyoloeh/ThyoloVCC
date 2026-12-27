@@ -88,7 +88,7 @@ export function ChurchHeader() {
 export function SiteFooter() {
   return (
     <footer className="mt-10 bg-primary py-3 text-center text-sm font-medium text-primary-foreground sm:mt-16">
-      Thyolo VCC@2026
+      Thyolo VCC@{new Date().getFullYear()}
     </footer>
   );
 }

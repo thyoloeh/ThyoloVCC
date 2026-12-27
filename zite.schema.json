@@ -372,6 +372,15 @@
             "type": "long_text",
             "template": {}
           }
+        },
+        {
+          "id": "f3dTgNN8Pdt",
+          "sdkName": "media",
+          "definition": {
+            "name": "Media",
+            "type": "long_text",
+            "template": {}
+          }
         }
       ]
     },

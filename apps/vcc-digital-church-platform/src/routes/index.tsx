@@ -26,7 +26,6 @@ function Hero() {
       <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-accent/25 blur-3xl" />
       <img src={LOGO} alt="" className="pointer-events-none absolute -bottom-20 -right-16 h-80 w-80 rounded-full opacity-10 sm:h-[28rem] sm:w-[28rem]" />
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="relative mx-auto max-w-6xl px-4 py-10 sm:py-24">
-        <p className="font-serif text-base italic text-accent sm:text-lg">Faith • Worship • Fellowship</p>
         <h1 className="mt-2 max-w-2xl text-2xl font-extrabold leading-tight sm:text-5xl">Welcome to Thyolo Victory Christian Centre</h1>
         <p className="mt-3 max-w-xl text-sm text-primary-foreground/80 sm:mt-4 sm:text-base">Spearheading revival in Thyolo District and beyond. Together in Christ, transforming lives.</p>
         <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
