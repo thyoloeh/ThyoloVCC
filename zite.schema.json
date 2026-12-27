@@ -656,6 +656,11 @@
                   "value": "eu4f",
                   "label": "😊",
                   "color": "green"
+                },
+                {
+                  "value": "ePWF",
+                  "label": "🔥",
+                  "color": "pink"
                 }
               ],
               "disableColors": false

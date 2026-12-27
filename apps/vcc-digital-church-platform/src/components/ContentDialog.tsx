@@ -35,7 +35,7 @@ export function ContentDialog({ item, open, onOpenChange }: { item: ContentItem 
     onError: e => toast.error(e.message),
   });
   const onFiles = async (kind: 'images' | 'videos', files: FileList | null) => {
-    const max = kind === 'images' ? 4 : 2, mb = kind === 'images' ? 5 : 100;
+    const max = kind === 'images' ? 4 : 2, mb = kind === 'images' ? 5 : 20;
     const list = Array.from(files ?? []);
     const room = max - form[kind].length;
     if (list.length > room) toast.error(`You can add up to ${max} ${kind}`);
@@ -82,7 +82,7 @@ export function ContentDialog({ item, open, onOpenChange }: { item: ContentItem 
               {isUploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />} Add images
               <input type="file" accept="image/*" multiple className="hidden" onChange={e => { onFiles('images', e.target.files); e.target.value = ''; }} />
             </label>}</div>
-          <div className="space-y-1"><Label>Videos (up to 2, 100 MB each)</Label>
+          <div className="space-y-1"><Label>Videos (up to 2, 20 MB each)</Label>
             {form.videos.map(u => (
               <div key={u} className="relative"><video src={u} controls className="max-h-40 w-full rounded-md bg-black" />
                 <button type="button" onClick={() => removeMedia('videos', u)} className="absolute right-1 top-1 rounded-full bg-black/60 p-0.5 text-white"><X className="h-3 w-3" /></button></div>))}

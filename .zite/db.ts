@@ -262,7 +262,7 @@ export type ReactionsRecordType = {
   id: string;
   /** Primary field. "Key" */
   key?: string;
-  reaction?: "Amen" | "Love" | "Praying" | "Praise" | "🙏" | "👍" | "😊" | string;
+  reaction?: "Amen" | "Love" | "Praying" | "Praise" | "🙏" | "👍" | "😊" | "🔥" | string;
   /** Links to churchContent ("Church Content"). "Content" */
   content?: string | string[];
   /** Links to members ("Members"). "Member" */
@@ -273,7 +273,7 @@ export type ReactionsRecordType = {
 /** What you may write when creating or updating a record in the "Reactions" table. */
 export type ReactionsRecordInput = {
   key: string | null;
-  reaction: "Amen" | "Love" | "Praying" | "Praise" | "🙏" | "👍" | "😊" | string | null;
+  reaction: "Amen" | "Love" | "Praying" | "Praise" | "🙏" | "👍" | "😊" | "🔥" | string | null;
   content: string | string[] | null;
   member: string | string[] | null;
   commentId: string | null;

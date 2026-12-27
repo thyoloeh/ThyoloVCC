@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { publicFn } from 'zitejs/start';
+import { publicFn, ZiteError } from 'zitejs/start';
 import { zite } from 'zitejs/db';
 import { requireMember } from './member.server';
 import { requireAdmin } from './auth.server';
@@ -15,12 +15,12 @@ const toReg = (r: { id: string } & Partial<Record<(typeof FIELDS)[number], strin
   nextOfKinName: r.nextOfKinName ?? '', nextOfKinPhone: r.nextOfKinPhone ?? '', lastSubmitted: r.lastSubmitted ?? '',
 });
 
-export const getMyRegistration = publicFn({ method: 'POST', description: "The signed-in member's registration form" })
+export const getMyRegistrations = publicFn({ method: 'POST', description: "Registration forms the signed-in member submitted" })
   .validator(z.object({ token: z.string() }))
   .handler(async ({ data }) => {
     const me = await requireMember(data.token);
-    const r = await zite.memberRegistrations.findOne({ filters: { memberKey: me.id }, fields: [...FIELDS] });
-    return { me, registration: r ? toReg(r) : null };
+    const { records } = await zite.memberRegistrations.findAll({ filters: { memberKey: me.id }, fields: [...FIELDS], limit: 200 });
+    return { me, registrations: records.map(toReg).sort((x, y) => (y.lastSubmitted ?? '').localeCompare(x.lastSubmitted ?? '')) };
   });
 
 const regInput = z.object({
@@ -30,14 +30,17 @@ const regInput = z.object({
   homeVillage: z.string().trim().min(1), nextOfKinName: z.string().trim().min(1), nextOfKinPhone: z.string().min(1),
 });
 
-export const submitRegistration = publicFn({ method: 'POST', description: 'Submits or updates the member registration form' })
-  .validator(z.object({ token: z.string(), form: regInput }))
+export const submitRegistration = publicFn({ method: 'POST', description: 'Submits a new registration form or updates one the member submitted' })
+  .validator(z.object({ token: z.string(), id: z.string().optional(), form: regInput }))
   .handler(async ({ data }) => {
     const me = await requireMember(data.token);
-    await zite.memberRegistrations.bulkCreate({
-      records: [{ ...data.form, memberKey: me.id, member: me.id }],
-      matchOn: ['memberKey'],
-    });
+    if (data.id) {
+      const r = await zite.memberRegistrations.findOne({ id: data.id, fields: ['memberKey'] }).catch(() => null);
+      if (!r || r.memberKey !== me.id) throw new ZiteError('NOT_FOUND', 'Form not found');
+      await zite.memberRegistrations.update({ id: data.id, record: data.form });
+    } else {
+      await zite.memberRegistrations.create({ record: { ...data.form, memberKey: me.id, member: me.id } });
+    }
   });
 
 export const listRegistrations = publicFn({ method: 'POST', description: 'All member registrations (admins)' })
