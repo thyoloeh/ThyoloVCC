@@ -1,14 +1,16 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Download, Search } from 'lucide-react';
+import { Download, Pencil, Search } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
 import { Skeleton } from '@project/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@project/components/ui/table';
 import { REG_COLUMNS, type Registration } from '../lib/districts';
-import { listRegistrations } from '../lib/registration.functions';
+import { adminUpdateRegistration, listRegistrations } from '../lib/registration.functions';
 import { getToken } from '../lib/session';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@project/components/ui/dialog';
+import { RegForm } from './RegForm';
 
 const FILTERS: [keyof Registration, string][] = [['sex', 'Sex'], ['currentDistrict', 'Current district'], ['homeDistrict', 'Home district'], ['homeCell', 'Home cell']];
 const PAGE = 25;
@@ -53,6 +55,7 @@ export function MembersDatabase() {
   const [group, setGroup] = useState('all');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
+  const [editing, setEditing] = useState<Registration | null>(null);
   const options = useMemo(() => Object.fromEntries(FILTERS.map(([k]) => [k, [...new Set(data.map(r => r[k] as string).filter(Boolean))].sort()])), [data]);
   const rows = useMemo(() => data.filter(r =>
     FILTERS.every(([k]) => !filters[k] || r[k] === filters[k]) && (group === 'all' || ageGroup(r.dateOfBirth) === group) &&
@@ -89,12 +92,12 @@ export function MembersDatabase() {
 
       <div className="overflow-x-auto rounded-xl border border-border bg-card">
         <Table>
-          <TableHeader><TableRow>{REG_COLUMNS.map(([k, l]) => <TableHead key={k} className="whitespace-nowrap">{l}</TableHead>)}<TableHead>Age</TableHead></TableRow></TableHeader>
+          <TableHeader><TableRow>{REG_COLUMNS.map(([k, l]) => <TableHead key={k} className="whitespace-nowrap">{l}</TableHead>)}<TableHead>Age</TableHead><TableHead /></TableRow></TableHeader>
           <TableBody>
             {rows.slice(page * PAGE, page * PAGE + PAGE).map(r => (
-              <TableRow key={r.id}>{REG_COLUMNS.map(([k]) => <TableCell key={k} className="whitespace-nowrap">{r[k]}</TableCell>)}<TableCell>{age(r.dateOfBirth)}</TableCell></TableRow>
+              <TableRow key={r.id}>{REG_COLUMNS.map(([k]) => <TableCell key={k} className="whitespace-nowrap">{r[k]}</TableCell>)}<TableCell>{age(r.dateOfBirth)}</TableCell><TableCell><Button size="sm" variant="ghost" onClick={() => setEditing(r)}><Pencil className="h-4 w-4" /> Edit</Button></TableCell></TableRow>
             ))}
-            {rows.length === 0 && <TableRow><TableCell colSpan={13} className="py-8 text-center text-muted-foreground">No members match these filters.</TableCell></TableRow>}
+            {rows.length === 0 && <TableRow><TableCell colSpan={14} className="py-8 text-center text-muted-foreground">No members match these filters.</TableCell></TableRow>}
           </TableBody>
         </Table>
       </div>
@@ -103,6 +106,13 @@ export function MembersDatabase() {
         Page {page + 1} of {pages}
         <Button size="sm" variant="outline" disabled={page >= pages - 1} onClick={() => setPage(p => p + 1)}>Next</Button>
       </div>}
+      <Dialog open={!!editing} onOpenChange={o => !o && setEditing(null)}>
+        <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
+          <DialogHeader><DialogTitle>Edit registration</DialogTitle></DialogHeader>
+          {editing && <RegForm key={editing.id} initial={editing} defaultName="" onDone={() => setEditing(null)}
+            save={(form, id) => adminUpdateRegistration({ data: { token: getToken(), id: id!, form } })} />}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -50,3 +50,10 @@ export const listRegistrations = publicFn({ method: 'POST', description: 'All me
     const { records } = await zite.memberRegistrations.findAll({ fields: [...FIELDS], limit: 2000 });
     return records.map(toReg).sort((a, b) => a.fullName.localeCompare(b.fullName));
   });
+
+export const adminUpdateRegistration = publicFn({ method: 'POST', description: 'Updates any submitted registration form (admins)' })
+  .validator(z.object({ token: z.string(), id: z.string(), form: regInput }))
+  .handler(async ({ data }) => {
+    await requireAdmin(data.token);
+    await zite.memberRegistrations.update({ id: data.id, record: data.form });
+  });

@@ -16,3 +16,5 @@ export const REG_COLUMNS: [keyof Registration, string][] = [
   ['homeCell', 'Home Cell'], ['homeDistrict', 'Home District'], ['homeVillage', 'Home Village'],
   ['nextOfKinName', 'Next of Kin Name'], ['nextOfKinPhone', 'Next of Kin Phone number'],
 ];
+
+export const HOME_CELLS: string[] = ['Ndalama 1', 'Ndalama 2', 'Nachipere', 'Mzuwa', 'Magombo', 'Sports Club', 'Molande', 'Chibwana', 'Comforzi', 'Boma'];
